@@ -21,7 +21,10 @@ Paths in this file are relative to its folder.
 Execute the survey, and then the probe, as that file says. For the check, add these rules:
 
 - Take the command of each item from the record. When the record has none, take it from the run skill or from `AGENTS.md`.
-- Compare the copies of each skill with `diff -r`. For an agent file in another format, compare the text and the tool limits.
+- Compare the copies of each skill with `diff -r`. A skill with no copy, for a product that needs one, is also a finding. When a copy differs, say which side has the later commit, from `git log -1 --format=%cI -- <folder>`, so that nobody replaces the newer text.
+- Look for links with `git ls-files -s | grep '^120000'`, because `diff -r` follows them. A link in place of a copy of a skill or of a `CLAUDE.md` is a form that Jardin does not recommend.
+- With Claude Code in use, each `AGENTS.md` has a `CLAUDE.md` with the one line `@AGENTS.md` next to it.
+- For an agent file in another format, compare the text and the tool limits.
 - For items 10, 19 and 20, use the proof that the list names. When only a person can confirm an item, write "confirmed on <date of the record>".
 
 ## Report
@@ -35,7 +38,7 @@ Give the report in the conversation. Do not write it to a file.
    - a failing command, with the file that names it and the last line of its output;
    - a file over its limit, with its length;
    - a topic with no written rule;
-   - a form that Jardin no longer recommends, with the form of the list.
+   - a form that Jardin does not recommend, with the form of the list.
 4. When you find none, write "No finding".
 
 Rules for the report:
@@ -50,4 +53,4 @@ With Crisol in the repository (`.agents/skills/crisol/` exists), also list the o
 
 Clean up as `../jardin/references/survey-and-probe.md` says, also the databases that your probe made. Then run `git status --short` and `git worktree list` in the checkout of the user, and confirm that both show what they showed before you started.
 
-When the report has findings, say that a new preparation with `jardin` corrects them. Only a person starts it.
+When the report has findings, say that a new preparation with `jardin` corrects them. Start it only when the person asks for it.

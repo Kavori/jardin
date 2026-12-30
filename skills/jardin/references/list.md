@@ -32,7 +32,7 @@ In a repository with more than one product, items 3, 4, 5 and 12 apply to each p
 - **Form:** The defaults for local work are committed. `.env.example` lists each name, with no secret value. Lint and the tests require no secret. A file that only one machine has reaches a new worktree through a committed rule, and not through a person.
 - **Level:** Required.
 - **Proof:** Lint and the tests pass in a fresh worktree in which no person set a variable.
-- **Source:** Measurement: the review of the agent runs that came before Jardin: a missing environment file and a rule that blocked its copy stopped runs. For the committed rule that copies a file: https://code.claude.com/docs/en/worktrees, read 2026-12-29.
+- **Source:** Measurement: the review of the agent runs that came before Jardin: a missing environment file and a rule that blocked its copy stopped runs. For the committed rule that copies a file: https://code.claude.com/docs/en/worktrees, read 2026-12-30.
 - **Skill:** `../../jardin-environment/SKILL.md`
 
 ### 3. A local substitute for each outside service that the setup, the start or the tests require
@@ -66,7 +66,7 @@ In a repository with more than one product, items 3, 4, 5 and 12 apply to each p
 - **Form:** One command for lint and one for type checking, where the language has them. Each one can check a single file.
 - **Level:** Required.
 - **Proof:** Each exits 0 from a fresh worktree, with its duration.
-- **Source:** https://code.claude.com/docs/en/best-practices, read 2026-12-29: an instruction file holds the exact test, type check and lint commands, and how to run a single test file.
+- **Source:** https://code.claude.com/docs/en/best-practices, read 2026-12-30: an instruction file holds the exact test, type check and lint commands, and how to run a single test file.
 - **Skill:** `../../jardin-tests/SKILL.md`
 
 ### 7. Tests that can fail
@@ -129,10 +129,10 @@ In a repository with more than one product, items 3, 4, 5 and 12 apply to each p
 
 ### 14. The instruction file
 
-- **Form:** `AGENTS.md` at the root holds all the text, in fewer than 200 lines. It holds the commands of items 1 and 5 to 7 with the form for a single file, what an agent does not modify, the layers, the areas of item 19, the lines of item 18, and the skills of item 25. The report also proposes one rule for the work: a change updates the documents that it makes false. `CLAUDE.md` at the root is the one line `@AGENTS.md`. No other instruction file holds content.
+- **Form:** `AGENTS.md` at the root holds all the text, in fewer than 200 lines. It holds the commands of items 1 and 5 to 7 with the form for a single file, what an agent does not modify, the layers, the areas of item 19, the lines of item 18, and the skills of item 25. The report also proposes one rule for the work: a change updates the documents that it makes false. With Claude Code in use, `CLAUDE.md` at the root is the one line `@AGENTS.md`, as a real file and not a link. No other instruction file holds content.
 - **Level:** Required.
 - **Proof:** It has fewer than 200 lines and holds each part named here, and the rule on documents only when the maintainer accepted it. Each path in it exists, and each command in it is proven.
-- **Source:** https://code.claude.com/docs/en/memory, read 2026-12-29: under 200 lines per file, and `CLAUDE.md` imports `AGENTS.md` with `@AGENTS.md`. The places per product have their sources in `../../jardin-products/`.
+- **Source:** https://code.claude.com/docs/en/memory, read 2026-12-30: under 200 lines per file, `CLAUDE.md` imports `AGENTS.md` with `@AGENTS.md`, and the import is the form for a repository that somebody clones on Windows. The places per product have their sources in `../../jardin-products/`.
 - **Skill:** `../../jardin-instructions/SKILL.md`
 
 ### 15. The run skill
@@ -153,10 +153,10 @@ In a repository with more than one product, items 3, 4, 5 and 12 apply to each p
 
 ### 17. A layer document next to the code
 
-- **Form:** `<layer>/AGENTS.md` in fewer than 60 lines, and `<layer>/CLAUDE.md` with the one line `@AGENTS.md`. Antigravity reads no file in a subfolder, so it gets one rule file in `.agents/rules/` that points to the document.
+- **Form:** `<layer>/AGENTS.md` in fewer than 60 lines, and with Claude Code in use `<layer>/CLAUDE.md` with the one line `@AGENTS.md`. Antigravity reads no file in a subfolder, so it gets one rule file in `.agents/rules/` that points to the document.
 - **Level:** Required, with layers.
 - **Proof:** Each layer that `AGENTS.md` names has its document, and each path in it exists.
-- **Source:** https://code.claude.com/docs/en/memory, read 2026-12-29, and the documentation of each product in `../../jardin-products/`. The limit of 60 lines is judgement.
+- **Source:** https://code.claude.com/docs/en/memory, read 2026-12-30, and the documentation of each product in `../../jardin-products/`. The limit of 60 lines is judgement.
 - **Skill:** `../../jardin-instructions/SKILL.md`
 
 ### 18. The design source
@@ -187,7 +187,7 @@ In a repository with more than one product, items 3, 4, 5 and 12 apply to each p
 
 ### 21. Skills where each product reads them
 
-- **Form:** The real folder is `.agents/skills/<name>/`. Claude Code gets a copy in `.claude/skills/<name>/`. Kiro gets a copy in `.kiro/skills/<name>/` where its version requires one. `AGENTS.md` tells an agent that edits a skill to renew its copies.
+- **Form:** The real folder is `.agents/skills/<name>/`. Claude Code gets a copy in `.claude/skills/<name>/`. Kiro gets a copy in `.kiro/skills/<name>/` where its version requires one. A copy is a real folder, and not a link. `AGENTS.md` tells an agent to edit only the real folder, to renew the copies in the same commit, and to compare them with `diff -r` before it.
 - **Level:** Required, for the products in use.
 - **Proof:** The copies are identical, and the product that executes Jardin lists the skill.
 - **Source:** The documentation of each product and the installation test of Crisol 1.0.0, in `../../jardin-products/`.
@@ -195,7 +195,7 @@ In a repository with more than one product, items 3, 4, 5 and 12 apply to each p
 
 ### 22. Agent files
 
-- **Form:** The source is `.claude/agents/<name>.md`. The agent writes the files for the other products in use from it, for Kiro as JSON. The form for Antigravity is not confirmed.
+- **Form:** The source is `.claude/agents/<name>.md`. The agent writes the files for the other products in use from it, for Kiro as JSON. The form for Antigravity is documented, and no test confirmed it.
 - **Level:** Required, with agent files, for the products in use. For Antigravity, recommended until a test confirms the form.
 - **Proof:** Each file has the text and the tool limits of the source.
 - **Source:** The documentation of each product and the installation test of Crisol 1.0.0, in `../../jardin-products/`.
@@ -206,7 +206,7 @@ In a repository with more than one product, items 3, 4, 5 and 12 apply to each p
 - **Form:** A rule in the repository file of Claude Code and of the terminal program of Grok Build. It permits the commands of items 1, 5, 6, 7 and 9, and nothing else. For the other products, the report gives the maintainer the rule to add by hand.
 - **Level:** Recommended.
 - **Proof:** The file names only those commands.
-- **Source:** https://code.claude.com/docs/en/permissions, read 2026-12-29, and the documentation of the other products in `../../jardin-products/`.
+- **Source:** https://code.claude.com/docs/en/permissions, read 2026-12-30, and the documentation of the other products in `../../jardin-products/`.
 - **Skill:** `../../jardin-products/SKILL.md`
 
 ### 24. The setup on a new worktree
@@ -214,7 +214,7 @@ In a repository with more than one product, items 3, 4, 5 and 12 apply to each p
 - **Form:** Where an agent product, or the tool that creates worktrees for the team, has a setting that executes a command for a new worktree, that command is the setup of item 1. For every other product, the first lines of `AGENTS.md` tell the agent to execute the setup.
 - **Level:** Required.
 - **Proof:** Where a setting exists: a worktree that the product creates passes item 5 with no manual step. Elsewhere: the lines are at the top of `AGENTS.md`.
-- **Source:** Judgement. https://code.claude.com/docs/en/worktrees, read 2026-12-29: a worktree is a fresh checkout, and its environment must be initialized.
+- **Source:** Judgement. https://code.claude.com/docs/en/worktrees, read 2026-12-30: a worktree is a fresh checkout, and its environment must be initialized.
 - **Skill:** `../../jardin-environment/SKILL.md`
 
 ### 25. Further skills that fit

@@ -8,7 +8,7 @@ The survey reads and changes nothing.
 
 1. Read before you ask. Take from the code, the configuration, the CI files and the history everything that they can provide. Record the source of each command that you find.
 2. Find the kinds of product in the repository: a web interface, a mobile app, an HTTP service, a command-line tool, a library, a data pipeline. With more than one product, the maintainer chooses at the report which ones get a run skill. Items 3, 4, 5 and 12 then apply to each of those.
-3. Find the agent products in use. A folder such as `.claude/`, `.grok/`, `.cursor/`, `.agents/` or `.kiro/` is a sign, and so is an instruction file for one product. The product that executes you is in use. When the signs are not clear, ask at the report.
+3. Find the agent products in use. A folder such as `.claude/`, `.grok/`, `.cursor/`, `.agents/` or `.kiro/` is a sign, and so is an instruction file for one product. The product that executes you is in use. When the signs are not clear, ask at the report. Find also where worktrees are made: `git worktree list` shows the linked ones, and `../../jardin-products/references/places.md` has the place of each product.
 4. Decide which items of `list.md` apply.
 5. For each document that an agent reads, check with a command that each path in it exists. Then check its length against its limit:
 

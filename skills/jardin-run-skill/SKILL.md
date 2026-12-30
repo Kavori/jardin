@@ -36,7 +36,7 @@ Paths in this file are relative to its folder. When a person called you alone, r
 | Cleanup | How to stop what this worktree started, and what to remove. The evidence stays |
 | Known pitfalls | What failed in your own run and is not corrected, each with its solution. A tool that could not be installed, with the reason and with what to do instead. No invented ones |
 
-Rules for the text:
+Rules for the text, with those of `../jardin/references/writing.md`:
 
 1. Each command is complete. A reader copies it, and nothing has to be replaced, except a name of a file or a test.
 2. Write only what changes what the reader does. Do not explain the code.
@@ -66,10 +66,18 @@ When you cannot correct a failure, revert the commit of the skill, and report it
 3. Add what is missing from the table of parts. Remove what is false. Keep the text of the team where it is true.
 4. When the skill has another name or place, propose the move, and do it only with consent.
 
-After each change of the skill, replace its copies, as `../jardin-products/SKILL.md` says.
+## Keep its copies equal
+
+A product that does not read `.agents/skills/` gets a copy of the skill. After each change of the skill:
+
+1. Edit only `.agents/skills/run-<name>/`, and never a copy.
+2. Renew each copy in the same commit. For Claude Code: `rm -rf .claude/skills/run-<name> && cp -R .agents/skills/run-<name> .claude/skills/run-<name>`. For a copy in `.kiro/skills/`, do the same there.
+3. Before you commit, compare: `diff -r .agents/skills/run-<name> .claude/skills/run-<name>` must print nothing.
+
+`../jardin-products/SKILL.md`, item 21, says which products need a copy. It also has the line for `AGENTS.md`, and the comparison for the check command of the repository.
 
 ## Report
 
 Give the number of lines, the durations of the setup and the suite, the path of the evidence, what you corrected, and what is still open.
 
-The parts of the file, and the rule that a skill nobody executed is a draft, are from the skills `create-verification-skill`, `maintain-verification-skill` and `authoring-a-skill`, adapted from pstack 0.15.51, MIT licence. Its text is in `references/LICENSE-pstack`.
+The parts of the file, and the rule that a skill nobody executed is a draft, are from the skills `create-verification-skill` and `maintain-verification-skill`, and from the playbook `authoring-a-skill` of the skill `poteto-mode`, adapted from pstack 0.15.51, MIT licence. Its text is in `references/LICENSE-pstack`.

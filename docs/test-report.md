@@ -1,12 +1,12 @@
 # Test report for Jardin 1.0.0
 
-This page says how Jardin 1.0.0 was tested, what the tests showed, and what they did not show. The tests ran on 2026-12-29 and 2026-12-30.
+This page says how Jardin 1.0.0 was tested, what the tests showed, and what they did not show. The tests ran on 2026-12-29 and 2026-12-30. No session tested the changes of 1.1.0, which [the changelog](../CHANGELOG.md) lists.
 
 In short:
 
 - Jardin prepared two throwaway repositories. Every required item that applies passed.
 - Agents with no context then completed small changes there, in two agent products.
-- Every session ran on Linux. Jardin has not been used in a real repository yet.
+- Every session ran on Linux, in throwaway repositories.
 - The skill `interrogate` gave proof by a run and found faults of a design. No session showed that an adversary found a planted fault before the main agent.
 
 ## Method
@@ -40,7 +40,7 @@ The tests have these numbers. The answer keys use them too.
 
 ## Acceptance
 
-The [specification](manifesto/jardin-1.0.0.md) names four conditions.
+The [specification of 1.0.0](https://github.com/Kavori/jardin/blob/v1.0.0/docs/manifesto/jardin-1.0.0.md) names four conditions.
 
 | Condition | Result |
 |---|---|

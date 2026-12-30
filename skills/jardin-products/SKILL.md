@@ -20,15 +20,17 @@ Grok Build has two surfaces, a terminal program and a desktop app, and they read
 ## Item 21: skills
 
 1. The real folder of each skill of the repository is `.agents/skills/<name>/`. The name of the folder is the `name` in its front matter.
-2. Claude Code in use: copy the whole folder to `.claude/skills/<name>/`.
+2. Claude Code in use: copy the whole folder to `.claude/skills/<name>/`, and commit the copy. A copy is a real folder, and not a link: a clone on Windows gets a text file in place of a link. `references/places.md` has the reasons under "Why an import and copies".
 3. Kiro in use, with its IDE or with a CLI before 3.7.1: copy the whole folder to `.kiro/skills/<name>/`.
-4. When a skill has its real folder in `.claude/skills/`, move it to `.agents/skills/` with `git mv`, and make the copy. Do this only with consent.
+4. When a skill has its real folder in `.claude/skills/`, move it to `.agents/skills/` with `git mv`, and make the copy. When a link stands in place of a copy, replace it with the copy. Do this only with consent.
 5. Do not link the folder `.claude` itself. Claude Code creates no worktree when `.claude` is a link.
-6. Add this line to `AGENTS.md`, with the folders that exist: "After you edit a skill, replace its copy: `rm -r .claude/skills/<name>` and then `cp -R .agents/skills/<name> .claude/skills/<name>`."
+6. Add this line to `AGENTS.md`, with the folders that exist: "Edit a skill only in `.agents/skills/<name>/`, and never in its copy. Renew the copy in the same commit: `rm -rf .claude/skills/<name> && cp -R .agents/skills/<name> .claude/skills/<name>`. Before you commit, `diff -r .agents/skills/<name> .claude/skills/<name>` must print nothing." With a copy in `.kiro/skills/`, the line gives both commands for that folder too.
+7. When a copy differs from its real folder, read both before you replace one. Somebody can have edited the copy. Bring that edit into the real folder first.
+8. When the repository has one command for its checks, for example the lint command or a target `check`, recommend in the report that it also compares the folders: `diff -r .agents/skills .claude/skills`, and the same for `.kiro/skills`. A stale copy, or a skill with no copy, then fails the check. Windows has no `diff -r` outside Git Bash, so a team that works there needs the comparison as a script of its own. Add it only when the maintainer accepts it.
 
 Never put one of the 17 skills of Jardin into the repository. `interrogate` is not one of them: it is a file that Jardin writes for the repository.
 
-**Proof:** `diff -r .agents/skills/<name> .claude/skills/<name>` prints nothing for each skill and each copy. The product that executes you lists the skill. When a new session is necessary to see it, start one or say that the maintainer must.
+**Proof:** `diff -r .agents/skills/<name> .claude/skills/<name>` prints nothing for each skill and each copy. `git ls-files -s | grep '^120000'` names no skill folder and no `CLAUDE.md`: that mode is a link, and `diff -r` does not see it. The product that executes you lists the skill. When a new session is necessary to see it, start one or say that the maintainer must.
 
 ## Item 22: agent files
 

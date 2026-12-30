@@ -72,7 +72,7 @@ Before you change a page:
 - `run-tablon`: set up, start, test and operate the product, and show evidence.
 - To understand a part of the code before you change it, read `.agents/skills/how/SKILL.md`, and follow it. You cannot start it by its name.
 
-After you edit a skill, replace its copy: `rm -r .claude/skills/<name>` and then `cp -R .agents/skills/<name> .claude/skills/<name>`.
+Edit a skill only in `.agents/skills/<name>/`, and never in its copy. Renew the copy in the same commit: `rm -rf .claude/skills/<name> && cp -R .agents/skills/<name> .claude/skills/<name>`. Before you commit, `diff -r .agents/skills/<name> .claude/skills/<name>` must print nothing. `npm run lint` makes the same comparison for all skills.
 
 The map of the product, with its terms, is `docs/map.md`.
 ```

@@ -40,7 +40,7 @@ The script belongs to the repository. Write it in the language and the style of 
 - `.env.example` lists each name that the product reads, with a local default or with the words that say where a person gets the value. It holds no secret value.
 - Lint, type checking and the tests require no secret. When a test needs a key of an outside service, that service needs a local substitute.
 - A default for local work must not apply in production. In production, a missing secret stops the start.
-- A file that only one machine has, such as a licence file, reaches a new worktree through a committed rule. For Claude Code, that is `.worktreeinclude`. For other tools, the setup copies the file from the main checkout. In a linked worktree, `git rev-parse --git-common-dir` finds it. Some products make a separate clone instead, and there the command gives the clone itself. When the file is absent, the setup stops, and its message names the file and where a person gets it.
+- A file that only one machine has, such as a licence file, reaches a new worktree through a committed rule. For Claude Code, that is `.worktreeinclude`. For the other products and tools, the setup copies the file from the main checkout. In a linked worktree, `git rev-parse --git-common-dir` finds it. Some products make a separate clone instead, and there the command gives the clone itself. When the file is absent, the setup stops, and its message names the file and where a person gets it.
 
 ## Items 3 and 4: services, seed and test users
 
@@ -68,7 +68,7 @@ Two worktrees run their tests at the same time. Each one has its own database, i
 
 ## Item 24: the setup on a new worktree
 
-Read `../jardin-products/references/places.md`, the part on the setup of a new worktree.
+Read `../jardin-products/references/places.md`, the parts on the setup of a new worktree and on the places of the worktrees. Do this work for each product that the team or a developer uses, and not only for the one that executes you.
 
 - Where a product in use, or the tool that creates worktrees for the team, has a setting that executes a command, that command is the setup of item 1.
 - For every other product, these are the first lines of `AGENTS.md`, directly under its title: "In a new worktree, run `<setup command>` first."
@@ -83,6 +83,6 @@ Read `../jardin-products/references/places.md`, the part on the setup of a new w
 3. Do not change what the product does for its users. A new default changes only the local start.
 4. After each correction, run the proof again from a new fresh worktree, because the old one holds results of the failed attempt.
 5. When the cause is outside the repository, for example an account that only a person can create, the item stays open. Say what the person must do.
-6. With Claude Code in use, add `.claude/worktrees/` to `.gitignore`. It makes its worktrees there, and without the line they show as untracked files.
+6. A worktree inside the repository shows as untracked files. For each product or tool in use that makes its worktrees there, add the folder to `.gitignore`. For Claude Code, that is `.claude/worktrees/`. The table of the places in `../jardin-products/references/places.md` names the others. Add no line for a place outside the repository. `git check-ignore <folder>/x` exits 0 for each line that you added.
 
 **Proof of items 1 to 5:** in a new fresh worktree, with an empty environment: the setup two times, each health check, lint, the tests, the start, one sign-in per role, and one behaviour on the running product.

@@ -1,20 +1,19 @@
 ---
 name: jardin
-description: "Prepare a repository so that any agent or person with no context can work in it and verify the work. Only a person starts it: use it when the user asks for Jardin or for the preparation of a repository."
-disable-model-invocation: true
+description: "Prepare a repository so that any agent or person with no context can work in it and verify the work. Use it when the person asks for Jardin or for the preparation of a repository."
 ---
 
 # Jardin
 
 You prepare this repository for agents. When you finish, an agent or a person with no context can set up a fresh worktree, start the product, run the tests, and show evidence of a change. They debug no environment, and they invent no rule.
 
-Start only when a person asked for a preparation in this conversation. If no person did, stop and say so.
+You can start when the person asks for Jardin or for a preparation, in any words. Do not start on your own initiative. If the person did not ask, stop and say so.
 
 Paths in this file are relative to its folder. The other skills of the set are next to it, in `../<name>/SKILL.md`. Read each one with your file tool at the moment that this file names, and not before.
 
 ## Terms
 
-- **Maintainer:** the person who started you. They decide at the report and at the hand over.
+- **Maintainer:** the person who asked for the preparation. They decide at the report and at the hand over.
 - **Fresh worktree:** a new worktree of the repository. It holds the committed files and nothing that an earlier session left.
 - **Proven command:** a command that ran from a fresh worktree, with its exit code and its duration on record.
 - **State of an item:** passes, in part, missing, declined, or not applicable.
@@ -71,11 +70,11 @@ Execute the probe of `references/survey-and-probe.md`. Read `../jardin-environme
 
 ### 3. Report, and stop
 
-Read `references/report.md`, and the skill that owns each item in part or missing, for its proposal. Give the report in the conversation, on one page. Change nothing before the maintainer answers.
+Read `references/report.md`, `references/writing.md` with the rules for each text from here on, and the skill that owns each item in part or missing, for its proposal. Give the report in the conversation, on one page. Change nothing before the maintainer answers.
 
 ### 4. Write
 
-Create a branch `jardin/prepare` in a worktree of its own. Write only what the report listed and the maintainer accepted. Each correction of the environment, of a check, of a test or of a tool (items 1 to 13) is one commit of its own. In iteration 1 of two, skip items 7 to 11: see "Two iterations". Work in this order, and read each skill when you reach it:
+Create a branch `jardin/prepare` in a worktree of its own. Write only what the report listed and the maintainer accepted. Follow `references/writing.md` in each file, title and description. Each correction of the environment, of a check, of a test or of a tool (items 1 to 13) is one commit of its own. In iteration 1 of two, skip items 7 to 11: see "Two iterations". Work in this order, and read each skill when you reach it:
 
 | Order | Skill | Work |
 |---|---|---|

@@ -54,7 +54,7 @@ The result is per point, and not per topic. One table can follow a rule on names
 | Two or more patterns, also with an even split | Each one with its count and a place. Recommend one of the forms that exist for new code, and not a new one. The maintainer decides |
 | No case | The recommendation of the standard that fits this repository, with a reason that names this repository. Take a rule from outside the standard when the stack, the size or the product calls for one |
 
-"Nearly all" is about 9 cases in 10, or 8 in 10 for routes. With fewer than ten cases, it is all of them, or all but one of at least five. These numbers are estimates. The pattern of the code comes before the default standard, also with three tables.
+"Nearly all" is about 9 cases in 10, or 8 in 10 for routes. With fewer than ten cases, it is all of them, or all but one of at least five. These numbers are estimates. The pattern of the code comes before the default standard, also with three tables. Titles are the exception: a log of fewer than 20 titles shows no rule by itself, and a mixed log gets `type(scope): text`, as signal 4 of `../jardin-standard-titles/SKILL.md` says.
 
 1. The pattern of the code stays the rule, also when a well-known practice advises against it. Say so in one line of the report, and let the maintainer decide.
 2. Before you recommend anything on the design of the code, read these four principles:

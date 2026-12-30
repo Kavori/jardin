@@ -35,6 +35,7 @@ For the design of the code (item 16), another form is not a fault. The pattern o
 
 - Place a secret, or create a test account or access to an outside service.
 - Sign in to an agent product, and trust the folder in it. Always list the trust step for Grok Build: without trust, it reads neither `AGENTS.md` nor the skills of the repository.
+- Approve the new servers of `.mcp.json` in Claude Code: after the merge, one time in the main checkout, and again in each separate clone. Without it, an interactive session with nobody in front of it waits at the question.
 - Name the areas that require context beyond the code, and who is responsible for each one.
 - Decide which of two patterns applies to new code.
 - Buy a licence for a tool.
@@ -45,7 +46,7 @@ For the design of the code (item 16), another form is not a fault. The pattern o
 The repository and its numbers are invented.
 
 ```markdown
-# Jardin 1.0.0: report for tablon
+# Jardin 1.1.0: report for tablon
 
 State now: not ready. 2 of the 17 required items that apply pass. Nothing is changed yet.
 
@@ -71,7 +72,7 @@ State now: not ready. 2 of the 17 required items that apply pass. Nothing is cha
 | 18 | Design source | missing | No design. The product is the design | `docs/design/DESIGN.md` and 4 images |
 | 19 | Areas beyond the code | missing | Candidates: deployment, payments | See question 1 |
 | 20 | Map of the product | missing | None | 6 features, 14 terms, 3 paths |
-| 21 | Skills where products read them | missing | None | `.agents/skills/`, with a copy in `.claude/skills/` |
+| 21 | Skills where products read them | missing | None | `.agents/skills/`, with a copy in `.claude/skills/`. `npm run lint` also compares the two |
 | 22 | Agent files | not applicable | The repository has none | None |
 | 23 | Allow rules | missing | None | 6 commands, for Claude Code and Grok Build |
 | 24 | Setup on a new worktree | missing | No setting exists for these products | The first lines of `AGENTS.md` |
@@ -110,9 +111,9 @@ CI: the job `test` executes `npm test`, the same command as item 7. It ran 41 te
 | New, item 25 | The skill `how` in `.agents/skills/how/` with its licence, and its copy in `.claude/skills/how/`. `AGENTS.md` gives its path and the moment to read it |
 | New, item 26 | The files of Crisol 1.0.0 in `.agents/skills/`, `.claude/skills/` and `.claude/agents/`, as its instructions list them |
 | Edit, item 26 | `.gitignore` and `.git/info/exclude`: the rule `.crisol/` |
-| Edit | `package.json`: the scripts `setup`, `services:check`, `signin:check`, `e2e` |
+| Edit | `package.json`: the scripts `setup`, `services:check`, `signin:check`, `e2e`. `lint` also runs `diff -r .agents/skills .claude/skills` |
 | Edit | `src/config.ts`: the local defaults. `seed.ts`: two users. `test/db.ts`: a database per worktree. `test/login.test.ts` and `test/tags.test.ts`: three tests |
-| Edit | `README.md`: the six manual steps become one command. `.gitignore`: `.evidence/` |
+| Edit | `README.md`: the six manual steps become one command. `.gitignore`: `.evidence/`, and `.claude/worktrees/` because Claude Code makes its worktrees there |
 | Move | The text of `CLAUDE.md` goes to `AGENTS.md`. `CLAUDE.md` keeps one line |
 | Remove | Nothing |
 | Tool | Playwright 1.x as a dependency of the repository, and its browser on your machine |
@@ -120,6 +121,7 @@ CI: the job `test` executes `npm test`, the same command as item 7. It ran 41 te
 ## What only you can do
 
 - Trust the folder in Claude Code and in Grok Build. Without trust, Grok Build reads neither `AGENTS.md` nor the skills of the repository.
+- After the merge, start `claude` in the main checkout one time, and approve the server `playwright` of `.mcp.json`. Do it again in each separate clone. Without it, an interactive session with nobody in front of it waits at that question.
 
 ## Questions
 

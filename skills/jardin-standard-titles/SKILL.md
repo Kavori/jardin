@@ -20,7 +20,7 @@ In every repository. With a squash merge, the title of the merge request is ofte
 | # | Usual choice | Another choice fits better when | Then |
 |---|---|---|---|
 | 1 | A change has one title: the title of the merge request. When the merge request opens, its one commit has the title as its subject | The team keeps each commit of a branch in the log | Each commit has a title of its own that follows these lines |
-| 2 | Form: `type(scope): text`. The text starts with a verb in the imperative, in lowercase, with no full stop. The whole title has at most 72 characters. Its language is the language that the repository sets | The log has another consistent form, for example `area: text` | That form, with its length limit |
+| 2 | Form: `type(scope): text`. The text starts with a verb in the imperative, in lowercase, with no full stop. The whole title has at most 72 characters. Its language is the language that the repository sets | The log shows an established form, as signal 4 defines it, for example `area: text`. A few plain titles are not one | That form, with its length limit |
 | 3 | For a feat or a fix, the text states what is different for whoever uses the code after the merge. It does not state what was done to the code | None known | |
 | 4 | A feat names the new capability and who gets it. A fix names the wrong behaviour that stops, and what triggered it | The fix closes a security fault that is not public yet | A true title that does not show how to use the fault |
 | 5 | The type follows the effect. A feat adds a capability. A fix corrects wrong behaviour. A change with no change of behaviour is a refactor, perf, test, docs, build or ci, or another type that the repository lists | The form has no type | Not applicable. Lines 3 and 4 then hold for every change of behaviour: a new capability is treated as a feat, and a correction as a fix |
@@ -43,7 +43,7 @@ fix(checkout): stop a second charge when the pay button is clicked twice
 1. A check of titles, in a git hook, in CI or in the settings of the hosting project.
 2. A release tool that reads the type from the title, to choose the version or to write the change log. Its form is not free.
 3. A section in `CONTRIBUTING.md` or in the instruction file, or a template for merge requests.
-4. The log. Take the last 200 titles of the default branch, without merge commits and without the titles of bots. Count the form, the types, the scopes, the language, the length, and the titles with a ticket number. A form that nine titles in ten follow is a rule. This number is an estimate.
+4. The log. Take the last 200 titles of the default branch, without merge commits and without the titles of bots. Count the form, the types, the scopes, the language, the length, and the titles with a ticket number. A form that nine titles in ten follow is a rule, when the log has at least 20 titles. With fewer, the log alone shows no rule: recommend `type(scope): text`, also when each of two or three titles is plain. With no form in nine of ten, recommend `type(scope): text` too, and give the counts. Both numbers are estimates.
 
 Also find how the team merges: by squash, by a merge commit or by a rebase. Line 1 depends on it.
 
@@ -75,4 +75,4 @@ Test: cover the diff and read only the title. The title fails if the reader cann
 Weight: a breach of only lines 2, 6 or 9 goes to the list of improvements. Every other breach blocks, and so does a title that fails the test.
 ```
 
-Source: the default standard for titles of Crisol 1.0.0. The conditions, the signals and the decisions are new in Jardin 1.0.0.
+Source: the default standard for titles of Crisol 1.0.0. The conditions, the signals and the decisions are new in Jardin 1.0.0. The limit of 20 titles is new in Jardin 1.1.0, and it is judgement.

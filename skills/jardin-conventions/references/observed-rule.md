@@ -5,7 +5,7 @@ This is a file of `tablon`, an invented notice board. Take its form, and none of
 ```markdown
 # SQL tables and migrations
 
-Source: observed in the 12 tables of `migrations/` on 2026-12-29: lines 1 (12 of 12), 2 (11 of 12), 3 (9 of 9 references, few cases), 5 (21 of 22 columns) and 7 (14 of 15 constraints). Recommended by Jardin 1.0.0, and accepted by Marta on the same day: lines 4, 6 and 8 to 12. Reason for 10 and 11: the last three releases ran next to the old one for some minutes, and the table `notices` has 4 million rows. Reason for 4, 6, 8, 9 and 12: no migration shows a choice, and two people review each other, so one written form saves a discussion.
+Source: observed in the 12 tables of `migrations/` on 2026-12-29: lines 1 (12 of 12), 2 (11 of 12), 3 (9 of 9 references, few cases), 5 (21 of 22 columns) and 7 (14 of 15 constraints). Recommended by Jardin 1.1.0, and accepted by Marta on the same day: lines 4, 6 and 8 to 12. Reason for 10 and 11: the last three releases ran next to the old one for some minutes, and the table `notices` has 4 million rows. Reason for 4, 6, 8, 9 and 12: no migration shows a choice, and two people review each other, so one written form saves a discussion.
 
 1. Names are lowercase letters, digits and underscores, with no quotes, no reserved word and no type prefix. Table names are plural: `notices`, `notice_tags`. A referencing column is `<singular>_id`.
 2. Every table has the key `id bigint generated always as identity`. A natural key that the domain makes unique also has a UNIQUE constraint.

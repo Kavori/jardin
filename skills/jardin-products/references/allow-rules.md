@@ -45,4 +45,4 @@ Put this text into the report or the hand over, for each product in use, with th
 >
 > **Kiro.** Add the same commands to your own permissions, as a rule with the capability `shell` and the effect `allow`. Kiro takes no permission from a repository that you cloned.
 
-Sources, read 2026-12-29: `https://code.claude.com/docs/en/permissions`, the local guide of Grok Build 1.0.112 (`22-permissions-and-safety.md`), `https://docs.grok.com/build/agents-window/reference/permissions`, `https://antigravity.google/docs/permissions`, `https://kiro.dev/docs/permissions`.
+Sources, read 2026-12-30: `https://code.claude.com/docs/en/permissions`, the local guide of Grok Build 1.0.112 (`22-permissions-and-safety.md`), `https://docs.grok.com/build/agents-window/reference/permissions`, `https://antigravity.google/docs/permissions`, `https://kiro.dev/docs/permissions`.

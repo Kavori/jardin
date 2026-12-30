@@ -40,7 +40,7 @@ When the source names no tool, it has all of them. Then write all four.
 
 ## Antigravity: `.agents/agents/<name>.md`
 
-The form is not confirmed. Write it only when Antigravity is in use, and tell the maintainer that the item is recommended for this product, and not required.
+The form is documented, and no test confirmed it. Write it only when Antigravity is in use, and tell the maintainer that the item is recommended for this product, and not required.
 
 ```markdown
 ---
@@ -55,8 +55,10 @@ You review a change of the catalogue. Make no edit. Return each finding with its
 | Tool of the source | Antigravity |
 |---|---|
 | Read, Grep, Glob | `read_file` |
+| Edit | `edit_file` |
+| Write | `write_file` |
 | Bash | `run_command` |
 
-For an edit tool, look up the name in the documentation of the installed version, and do not guess it.
+For another tool, look up the name in the documentation of the installed version, and do not guess it. A wrong name can stop the agent.
 
-Sources: `https://code.claude.com/docs/en/sub-agents` and `https://kiro.dev/docs/custom-agents/configuration-reference`, read 2026-12-29, and the agent files of Crisol 1.0.0.
+Sources: `https://code.claude.com/docs/en/sub-agents`, `https://kiro.dev/docs/custom-agents/configuration-reference` and `https://antigravity.google/docs/subagents`, read 2026-12-30, and the agent files of Crisol 1.0.0.

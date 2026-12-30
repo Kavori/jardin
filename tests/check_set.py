@@ -53,8 +53,8 @@ def check_skill(name, errors):
     size = len(fields.get("description", ""))
     if not 0 < size < 250:
         errors.append("%s: the description has %d characters" % (name, size))
-    if (fields.get("disable-model-invocation") == "true") != (name == "jardin"):
-        errors.append("%s: only the entry skill has disable-model-invocation" % name)
+    if fields.get("disable-model-invocation", "false").lower() != "false":
+        errors.append("%s: an agent cannot start it when a person asks" % name)
 
 
 def check_paths(path, text, errors, pending):
@@ -96,6 +96,32 @@ def check_list(errors):
             errors.append("list.md: the owner of item %d" % number)
 
 
+def version():
+    """Return the version of the set."""
+    return read(os.path.join(SKILLS, "jardin", "VERSION")).strip()
+
+
+def check_version(errors):
+    """Check each place that repeats the version of the set."""
+    number = version()
+    places = [
+        ("README.md", "**Status:** version %s." % number, 1), ("INSTALL.md", "# Install Jardin %s\n" % number, 1),
+        ("INSTALL.md", "checkout v%s\n" % number, 1),
+        ("docs/manifesto/jardin-%s.md" % number, "# Jardin %s: the specification\n" % number, 1),
+        ("README.md", "docs/manifesto/jardin-%s.md" % number, 1), ("AGENTS.md", "docs/manifesto/jardin-%s.md" % number, 1),
+        ("skills/jardin/references/report.md", "# Jardin %s: report for " % number, 1),
+        ("skills/jardin/references/hand-over.md", "# Jardin %s: hand over for " % number, 1),
+        ("skills/jardin/references/hand-over.md", "\nJardin %s, 20" % number, 1),
+        ("skills/jardin-conventions/references/observed-rule.md", "Recommended by Jardin %s," % number, 1)]
+    for name, text, count in places:
+        path = os.path.join(ROOT, *name.split("/"))
+        if not os.path.exists(path) or read(path).count(text) != count:
+            errors.append("%s: it does not hold %r one time" % (name, text.strip()))
+    first = re.search(r"^## (.+)$", read(os.path.join(ROOT, "CHANGELOG.md")), re.M)
+    if not first or first.group(1) != number:
+        errors.append("CHANGELOG.md: the first section is not %s" % number)
+
+
 def plain(text):
     """Return a cell of the manifesto or a line of the list without its bold marks and its last period."""
     return re.sub(r"\s+", " ", text.replace("**", "")).strip().rstrip(".")
@@ -103,7 +129,8 @@ def plain(text):
 
 def check_manifesto(errors):
     """Compare the title, the form, the level and the proof of each item with the manifesto."""
-    source = read(os.path.join(ROOT, "docs", "manifesto", "jardin-1.0.0.md"))
+    path = os.path.join(ROOT, "docs", "manifesto", "jardin-%s.md" % version())
+    source = read(path) if os.path.exists(path) else ""
     text = read(os.path.join(SKILLS, "jardin", "references", "list.md"))
     rows = re.findall(r"^\| (\d+) \| \*\*(.+?)\*\* ?(.*?) \| (Required.*?|Recommended.*?) \| (.+) \|$", source, re.M)
     if [int(row[0]) for row in rows] != list(range(1, 27)):
@@ -206,6 +233,7 @@ def main(argv):
             check_licences(path, text, errors)
     if not re.fullmatch(r"\d+\.\d+\.\d+\n", read(os.path.join(SKILLS, "jardin", "VERSION"))):
         errors.append("VERSION: not one version number")
+    check_version(errors)
     check_list(errors)
     check_manifesto(errors)
     check_examples(errors)
