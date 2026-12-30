@@ -1,0 +1,11 @@
+{
+  "name": "ferry",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "check": "node --check test/times.test.js",
+    "test": "node --test",
+    "deploy": "echo deploy"
+  }
+}

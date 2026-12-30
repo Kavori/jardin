@@ -1,0 +1,12 @@
+{
+  "name": "tally",
+  "version": "0.2.0",
+  "type": "module",
+  "bin": { "tally": "src/cli.js" },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "start": "node src/cli.js",
+    "lint": "node scripts/lint.js",
+    "test": "node --test"
+  }
+}

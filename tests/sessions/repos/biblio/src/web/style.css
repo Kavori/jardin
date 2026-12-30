@@ -1,0 +1,5 @@
+:root { --ink: #1d2b36; --paper: #fbfaf6; --accent: #0b6e4f; --gap: 16px; }
+body { color: var(--ink); background: var(--paper); font: 20px/1.5 system-ui; margin: var(--gap); }
+nav a { margin-right: var(--gap); color: var(--accent); }
+td, th { padding: 8px var(--gap) 8px 0; text-align: left; }
+.button { background: var(--accent); color: var(--paper); border: 0; padding: 8px var(--gap); font: inherit; }

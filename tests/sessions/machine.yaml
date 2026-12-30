@@ -1,0 +1,86 @@
+# The virtual machine of the test sessions. tests/README.md explains the choices.
+minimumLimaVersion: "2.3.0"
+vmType: vz
+arch: aarch64
+cpus: 4
+memory: 6GiB
+disk: 30GiB
+images:
+- location: "https://cloud-images.ubuntu.com/releases/noble/release-20261213/ubuntu-24.04-server-cloudimg-arm64.img"
+  arch: aarch64
+  digest: "sha256:ea34206e23c020547e9545654f3ac9369bfd6e02b5d29e0686b143a14cbe73a7"
+plain: true
+mounts: []
+networkOpts:
+  hostLoopback: false
+propagateProxyEnv: false
+portForwards:
+- guestIP: 0.0.0.0
+  guestIPMustBeZero: false
+  proto: any
+  ignore: true
+containerd:
+  system: false
+  user: false
+ssh:
+  loadDotSSHPubKeys: false
+  forwardAgent: false
+user:
+  name: driver
+  comment: Jardin test
+  home: /home/driver
+provision:
+- mode: system
+  script: |
+    #!/bin/bash
+    # The rules come first. A later error then leaves the network closed.
+    set -eu
+    cat > /etc/nftables.conf <<'RULES'
+    flush ruleset
+    table inet jardin {
+      chain output {
+        type filter hook output priority 0; policy drop;
+        oifname "lo" accept
+        ct state established,related accept
+        udp sport 68 udp dport 67 accept
+        ip daddr 192.168.5.2 tcp sport 22 accept
+        meta skuid != { root, _apt, driver } reject with icmpx admin-prohibited
+        meta skuid { root, _apt, driver } ip daddr 192.168.5.2 meta l4proto { tcp, udp } th dport 53 accept
+        ip daddr { 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16, 224.0.0.0/3 } reject with icmpx admin-prohibited
+        meta skuid { root, _apt, driver } meta nfproto ipv4 accept
+        reject with icmpx admin-prohibited
+      }
+      chain forward {
+        type filter hook forward priority 0; policy drop;
+      }
+    }
+    RULES
+    nft -f /etc/nftables.conf
+    systemctl enable --quiet nftables
+    nft list ruleset > /etc/jardin-rules
+- mode: system
+  script: |
+    #!/bin/bash
+    set -eu
+    # No service resolves names or starts work for a session user.
+    systemctl disable --now --quiet systemd-resolved
+    systemctl mask --quiet systemd-resolved
+    rm -f /etc/resolv.conf
+    echo 'nameserver 192.168.5.2' > /etc/resolv.conf
+    grep -q "$(hostname)" /etc/hosts || echo "127.0.1.1 $(hostname)" >> /etc/hosts
+    systemctl disable --now --quiet apt-daily.timer apt-daily-upgrade.timer
+    DEBIAN_FRONTEND=noninteractive apt-get purge -qy snapd lxd-installer packagekit fwupd unattended-upgrades > /dev/null
+    echo root | tee /etc/cron.allow /etc/at.allow > /dev/null
+    uid=2001
+    for name in claude grok inspect; do
+      id "$name" > /dev/null 2>&1 || useradd --uid "$uid" --create-home --shell /bin/bash "$name"
+      sed -i "/^$name:/d" /etc/subuid /etc/subgid
+      systemctl mask --quiet "user@$uid.service"
+      install -d -m 700 -o "$name" -g "$name" "/home/$name" "/srv/jardin/$name"
+      uid=$((uid + 1))
+    done
+    install -d -m 700 -o driver -g "$(id -g driver)" /home/driver /home/driver/runs
+    install -d -m 755 /opt/jardin
+    echo 'kernel.apparmor_restrict_unprivileged_userns=0' > /etc/sysctl.d/60-jardin.conf
+    sysctl --quiet --load /etc/sysctl.d/60-jardin.conf
+    touch /etc/jardin-ready

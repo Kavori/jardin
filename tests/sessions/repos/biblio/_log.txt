@@ -1,0 +1,6 @@
+feat(loans): lend a book at the desk
+feat(loans): show a member their loans
+fix(fines): charge no fine on the last day of a loan
+feat(fines): send an e-mail for a fine
+fix(sign-in): refuse a changed cookie
+docs: name the port of the desk

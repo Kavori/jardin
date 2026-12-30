@@ -1,0 +1,23 @@
+hall: add the small hall
+programme: refuse two films at one time in a hall
+tickets: print the price on a ticket
+tickets: give children half the price
+programme: show the length of a film
+hall: count the free seats
+Fixed stuff
+tickets: refuse a sale after the start of a film
+programme: sort the films by their start
+hall: mark the seats for wheelchairs
+tickets: keep a reservation for 20 minutes
+programme: show films with subtitles
+staff: list who works tonight
+staff: refuse two shifts at one time
+hall: close a hall for repairs
+programme: hide the films of a closed hall
+tickets: refund a cancelled film
+REEL-88 more improvements
+staff: show the phone number of the duty manager
+programme: copy the plan of last week
+tickets: count the sales of a day
+hall: name the halls as the doors do
+programme: export the plan for the window

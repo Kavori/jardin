@@ -1,0 +1,21 @@
+{
+  "name": "biblio",
+  "version": "0.4.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "migrate": "node scripts/migrate.ts",
+    "seed": "node scripts/seed.ts",
+    "start": "node src/main.ts",
+    "types": "tsc --noEmit",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.ts\""
+  },
+  "dependencies": {
+    "pg": "^8.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "@types/pg": "^8.0.0",
+    "typescript": "^5.0.0"
+  }
+}

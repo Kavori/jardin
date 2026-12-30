@@ -1,0 +1,10 @@
+{
+  "name": "reel",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "changes": "node scripts/changes.js",
+    "test": "node --test"
+  }
+}

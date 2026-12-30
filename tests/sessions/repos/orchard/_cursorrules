@@ -1,0 +1,2 @@
+- Start the server with `npm start`. It listens on port 4500.
+- Do not log the name of a picker.

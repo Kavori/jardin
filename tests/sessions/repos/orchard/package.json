@@ -1,0 +1,12 @@
+{
+  "name": "orchard",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "start": "node src/web/server.js",
+    "lint": "node --check src/core/yield.js",
+    "test": "node --test"
+  }
+}

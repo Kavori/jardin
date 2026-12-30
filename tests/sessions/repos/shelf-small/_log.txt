@@ -1,0 +1,2 @@
+feat(stock): count the copies of a shop
+feat(sales): sell a copy to a member

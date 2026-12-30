@@ -1,0 +1,5 @@
+body { color: var(--ink); background: var(--paper); font: 18px/1.5 system-ui; margin: var(--space); }
+.button { background: var(--accent); color: var(--paper); padding: var(--space); border: 0; }
+.stall { border: 1px solid #cccccc; padding: var(--space); margin-bottom: 14px; }
+.full { color: #b00020; }
+@media (min-width: 800px) { main { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space); } }

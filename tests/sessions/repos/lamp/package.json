@@ -1,0 +1,13 @@
+{
+  "name": "lamp",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "start": "node src/server.js",
+    "port": "cat .local/port.txt",
+    "lint": "node --check src/server.js",
+    "test": "node --test"
+  }
+}
