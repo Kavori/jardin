@@ -1,6 +1,6 @@
 # Jardin
 
-This repository holds a set of 17 skills that prepares a repository for agents. The specification is `docs/manifesto/jardin-1.1.0.md`.
+This repository holds a set of 17 skills that prepares a repository for agents. The specification is `docs/manifesto/jardin-1.2.0.md`.
 
 ## This repository is public
 

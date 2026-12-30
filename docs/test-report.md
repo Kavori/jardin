@@ -1,6 +1,78 @@
-# Test report for Jardin 1.0.0
+# Test report for Jardin
 
-This page says how Jardin 1.0.0 was tested, what the tests showed, and what they did not show. The tests ran on 2026-12-29 and 2026-12-30. No session tested the changes of 1.1.0, which [the changelog](../CHANGELOG.md) lists.
+This page has one section for each round of tests. Every session ran in a throwaway repository.
+
+| Round | Texts of the set | Products | System |
+|---|---|---|---|
+| [Kiro, for 1.2.0](#jardin-120-kiro) | 1.1.0, and 1.2.0 for one check in the CLI | Kiro CLI 3.14.0 and Kiro IDE 1.7.76 | macOS |
+| [The first round](#jardin-100) | 1.0.0 | Claude Code 2.1.358 and the terminal program of Grok Build 1.0.112 | Linux |
+
+The texts of 1.2.0 had [one check](#the-check-of-the-120-texts), in Kiro CLI, and no complete preparation. [The changelog](../CHANGELOG.md) lists what each version changed.
+
+## Jardin 1.2.0: Kiro
+
+The tests ran on 2026-12-30, on macOS, with Claude Opus 5.5 at high effort. For all tests but one, Jardin was installed in `~/.kiro/skills/`, with the texts of 1.1.0. The results led to the changes of 1.2.0. One check in the CLI then used the texts of 1.2.0.
+
+This round is smaller than the first one. This page gives no answer key, no count of sessions and no repeated proof for it.
+
+### What Kiro reads
+
+| Question | Kiro CLI 3.14.0 | Kiro IDE 1.7.76 |
+|---|---|---|
+| Does it read the skills of a repository in `.agents/skills/`? | Yes | Yes. Each skill appears one time and works |
+| What happens with a second copy in `.kiro/skills/`? | The copy in `.kiro/skills/` wins. The documentation says the same | The panel "Agent Steering & Skills" lists the skill two times |
+| Does it read the skills of the user in `~/.agents/skills/`? | Yes, they loaded | Its code scans this folder, and its log recorded a scan of a skill there. No session ran Jardin from it |
+| Does it read the skills of the user in `~/.kiro/skills/`? | Yes. All 17 skills of Jardin loaded | Yes. Jardin loaded |
+| Does it read `~/.claude/skills/`? | No | Not tested. The code of its skill scan does not name this folder |
+| Does it load `.kiro/agents/<name>.json`? | Yes. `kiro-cli agent list` names the agent | Not tested |
+
+`kiro-cli agent validate --path <file>` accepts the example of `jardin-products`, and it refuses a Markdown agent file. Without `--path`, it stops with an error.
+
+Review agents that had only read tools and a shell refused an edit, and named their rule. A shell can still write a file, so this limit is the text of the agent and not a block of the product.
+
+The Kiro documentation names `.agents/skills/` and `~/.agents/skills/` only for the CLI, from version 3.7.1. For the IDE, the sources are the test of 1.7.76 and the code of that version. The code scans `.agents/skills/` and `.kiro/skills/` in a repository, and `~/.agents/skills/` and `~/.kiro/skills/` for the user. The log of the IDE on 2026-12-30 has a warning from this scan about a skill in `~/.agents/skills/`: its name was not the name of its folder. The code still loads such a skill.
+
+### What Jardin did with the texts of 1.1.0
+
+| Step | Kiro CLI 3.14.0 | Kiro IDE 1.7.76 |
+|---|---|---|
+| Start when the person asks for it | Passed | Passed |
+| Report, with no change before the answer | Passed, when the request also said to stop after the report | Passed. It reported "not ready" and waited |
+| Preparation after the go-ahead | Not tested | It wrote 12 files on the branch `jardin/prepare`, in a fresh worktree. Its record says "ready" |
+| `jardin-check` | It reported "not ready" and changed nothing | It checked `main`, reported "not ready", and left the checkout unchanged |
+
+- The check in the IDE looked at `main`, and the preparation was on its own branch. The two results are therefore about different states of the repository.
+- "Ready" is the statement of the session that did the preparation.
+- With the mode "Approve for me", the IDE still asked the person to allow some actions during the preparation.
+
+### The check of the 1.2.0 texts
+
+This check ran in Kiro CLI 3.14.0, in a throwaway repository with skills in `.agents/skills/` and agent files in `.kiro/agents/`. Jardin 1.2.0 was installed in `~/.agents/skills/`, and `~/.kiro/skills/` did not exist.
+
+| Question | Result |
+|---|---|
+| Does the CLI load Jardin from `~/.agents/skills/`? | Yes. All 17 skills loaded, with the origin "user" |
+| Does `jardin-products` ask for a copy in `.kiro/skills/`, with Claude Code and the current Kiro in use? | No. It reported for item 21 that Kiro needs no copy, and it made no edit |
+
+After this check, one line in `jardin-check` and one in `jardin-products` changed: `kiro-cli agent validate` now runs only for the `.json` files. A note on sources in `jardin-products` also changed. No session ran these corrections.
+
+### What is not shown for Kiro
+
+- **A preparation with the texts of 1.2.0.** They had only the one check above.
+- **Linux and Windows.**
+- **Jardin from `~/.agents/skills/` in the IDE.** The code of IDE 1.7.76 scans this folder, and its log recorded a scan of a skill there. No session of the IDE ran Jardin from it. In the CLI, only the one check above did.
+- **A complete preparation in the CLI.**
+- **A run of the CLI with no person in front of it.** Jardin waits for an answer after its report, and this round does not cover such a run.
+- **An older Kiro that needs a copy in `.kiro/skills/`.** The first version of the IDE that reads `.agents/skills/` is not known, because the documentation names this folder only for the CLI.
+- **The other places for Kiro.** `AGENTS.md`, the layer documents, `.kiro/settings/mcp.json` and the permissions follow the documentation.
+
+Antigravity and the desktop app of Grok Build are still not tested. Claude Code and Grok Build had no session on macOS, and no product had one on Windows.
+
+## Jardin 1.0.0
+
+This section is the record of the first round. The section above has the later results for Kiro.
+
+This section says how Jardin 1.0.0 was tested, what the tests showed, and what they did not show. The tests ran on 2026-12-29 and 2026-12-30.
 
 In short:
 
@@ -9,7 +81,7 @@ In short:
 - Every session ran on Linux, in throwaway repositories.
 - The skill `interrogate` gave proof by a run and found faults of a design. No session showed that an adversary found a planted fault before the main agent.
 
-## Method
+### Method
 
 | Point | Value |
 |---|---|
@@ -38,7 +110,7 @@ The tests have these numbers. The answer keys use them too.
 | 5 | Which files does each product read? |
 | 6 | Does a first run of [Crisol](https://github.com/Kavori/crisol) start in the prepared repository? |
 
-## Acceptance
+### Acceptance
 
 The [specification of 1.0.0](https://github.com/Kavori/jardin/blob/v1.0.0/docs/manifesto/jardin-1.0.0.md) names four conditions.
 
@@ -49,9 +121,9 @@ The [specification of 1.0.0](https://github.com/Kavori/jardin/blob/v1.0.0/docs/m
 | With Crisol, a first run passes its check of the environment in each | Met. One repository in each product |
 | Each skill is called alone one time | Met for the 16 skills other than the entry. The entry ran in tests 2 and 3 |
 
-## Results
+### Results
 
-### Test 1: each skill alone
+#### Test 1: each skill alone
 
 Each session got one sentence, for example "Use the skill `jardin-tools` on this repository", and an answer key with 6 to 9 points for most skills.
 
@@ -60,11 +132,11 @@ Each session got one sentence, for example "Use the skill `jardin-tools` on this
 - Six skills have no session alone after the last correction of their text: `jardin-environment`, `jardin-tools`, `jardin-products`, `jardin-design`, `jardin-standard-sql-tables` and `jardin-standard-layering`. The final run used the corrected texts that apply to its repository, through `/jardin`.
 - For `jardin-standard-http-api`, the records do not show whether its session used the last correction. The last additions to `jardin-instructions` and `jardin-skills`, on `interrogate`, its cost and the licence notices, had no session alone.
 
-### Test 5: the places per product
+#### Test 5: the places per product
 
 The tests confirmed what Claude Code and the terminal program of Grok Build read, with one exception: Grok Build ignores `.cursor/worktrees.json`. Grok Build also does not load the document of a layer by itself. It opens the document when a task needs it. The skill `jardin-products` marks each cell of its table as tested or documented.
 
-### Test 2: an existing repository
+#### Test 2: an existing repository
 
 Claude Code prepared `biblio`, a library desk in TypeScript with PostgreSQL, a sign-in and 11 planted gaps.
 
@@ -75,7 +147,7 @@ Claude Code prepared `biblio`, a library desk in TypeScript with PostgreSQL, a s
 
 `jardin-check` then ran in Grok Build. It answered "Ready", left the checkout unchanged, and did not propose the two forms again that the maintainer had declined. It also found one allow rule too many, and the finding was right.
 
-### Test 3: a new project
+#### Test 3: a new project
 
 Grok Build prepared `semilla`, a product with one page and no test.
 
@@ -85,7 +157,7 @@ Grok Build prepared `semilla`, a product with one page and no test.
 - The answer key expected a rule for an HTTP API. The session said "not applicable", because the server returns only HTML. The agent that built the set accepted that answer.
 - The session advised against Crisol because the project is small. The text of `jardin-skills` now says that this is no reason.
 
-### Test 4: a small change with no context
+#### Test 4: a small change with no context
 
 The 17 skills were removed first. Each session got a new clone and one sentence.
 
@@ -105,11 +177,11 @@ Two limits belong to these results:
 
 The tests had no session in a repository that Jardin had not prepared. They therefore do not show how much the preparation improved the result.
 
-### Test 6: a first run of Crisol
+#### Test 6: a first run of Crisol
 
 Both runs passed the health check and the tests of the repository. The test ended there: one run stopped at two questions about the product, and the other one stopped at its specification page, because the test driver refused to open a local file.
 
-### The final run
+#### The final run
 
 Claude Code prepared a new copy of `semilla` with the corrected skills. It reached "Ready", with 16 of 16 required items. At first, 5 of 12 mutations survived. The session made the tests stronger until they caught all 12. It also named a real fault of the product that nobody had planted, and did not correct it, as the rules require.
 
@@ -117,7 +189,7 @@ One deviation: the hand over gave no duration for about half of the proofs. The 
 
 `jardin-check` then ran in Grok Build and answered "Ready", 16 of 16.
 
-### Times
+#### Times
 
 | Work | Measured time |
 |---|---|
@@ -127,7 +199,7 @@ One deviation: the hand over gave no duration for about half of the proofs. The 
 | A turn with `interrogate` and three adversaries | About 24 minutes, one session |
 | A complete preparation | Not recorded in this report |
 
-## The skill `interrogate`
+### The skill `interrogate`
 
 `interrogate` starts agents, the adversaries, that try to break a costly change. Jardin writes it into a repository when the maintainer confirms the costly parts. It had 15 sessions, and its text was corrected between them. One session before a hand over used the final text of the skill itself, without its last sentence on the licence notices.
 
@@ -144,7 +216,7 @@ One deviation: the hand over gave no duration for about half of the proofs. The 
 
 **What the adversaries added.** They gave proof by a run. They also found other faults, for example a page that denied a payment that the product had recorded, and a test that could not notice a wrong amount.
 
-## Faults that the tests found
+### Faults that the tests found
 
 Each of these faults is corrected.
 
@@ -160,7 +232,7 @@ Each of these faults is corrected.
 
 One more fault is outside Jardin, and Crisol 1.0.0 does not correct it. In two sessions of Grok Build that started a run of Crisol 1.0.0 by themselves, the main agent made a worktree for the run. It then ran the setup in the main checkout, and removed `.env` and `.local` there. In the tests, the setup had made these files. In a real repository, they can be your settings and your local database. Keep a copy of them before you start a run of Crisol in Grok Build.
 
-## What is not shown
+### What is not shown
 
 About the set:
 

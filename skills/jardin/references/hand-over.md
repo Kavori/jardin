@@ -36,7 +36,7 @@ The first line gives the state of the repository, by the order of the terms in `
 The repository and its numbers are invented.
 
 ```markdown
-# Jardin 1.1.0: hand over for tablon
+# Jardin 1.2.0: hand over for tablon
 
 State: ready. 17 of 17 required items that apply pass from a fresh worktree at `4be1c02`. Branch `jardin/prepare`, 14 commits, not pushed.
 
@@ -99,7 +99,7 @@ Read the diff with `git diff main...jardin/prepare`. When you say so, I push the
 ```markdown
 # Preparation
 
-Jardin 1.1.0, 2026-12-30. State: ready.
+Jardin 1.2.0, 2026-12-30. State: ready.
 
 | # | State | Command or basis |
 |---|---|---|
