@@ -29,7 +29,9 @@ Read on 2026-12-29. A version changes often: take the current one, and pin it.
 }
 ```
 
-For Antigravity, `.agents/mcp_config.json` holds the same object. For Kiro, `.kiro/settings/mcp.json` does.
+For Antigravity, `.agents/mcp_config.json` holds the same object. For Kiro, `.kiro/settings/mcp.json` does. For the desktop app of Grok Build, `.cursor/mcp.json` does.
+
+Claude Code asks a person to approve a new server of `.mcp.json`, and an interactive session with nobody in front of it waits there. `../SKILL.md` has the warning.
 
 Three products also have a browser of their own: the desktop app of Grok Build, the app of Antigravity, and Claude Code with its extension for Chrome. The extension uses the sign-ins of the person. Prefer the configured tool, because it works in the same way for each person and in each product.
 

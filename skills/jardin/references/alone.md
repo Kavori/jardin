@@ -15,4 +15,5 @@ Without the entry skill `jardin`, nobody prepared a branch, a report or the othe
 
 5. **A line that leads to your work.** An agent does not find a document that no instruction file names. Put one line into `AGENTS.md` for each document that you wrote, with the moment at which an agent reads it. This is a part of your report in rule 2.
 6. **A larger fault.** When your work needs another item first, for example a setup that works, name the skill that owns it, and stop.
-7. **End.** Commit on the branch. Do not push and do not merge. Remove the worktrees that you made for a proof, and stop the processes that you started. Say what you wrote, what you proved with which command, and what is open.
+7. **The text.** Read `writing.md`, next to this file, before you write a file for a person or an agent, and follow it.
+8. **End.** Commit on the branch. Do not push and do not merge. Remove the worktrees that you made for a proof, and stop the processes that you started. Say what you wrote, what you proved with which command, and what is open.

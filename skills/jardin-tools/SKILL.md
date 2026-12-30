@@ -27,6 +27,8 @@ Read `../jardin-products/references/places.md`, the part on the configuration of
 4. The configuration holds no secret and no path of one machine.
 5. Merge into a file that exists.
 
+**Warning, with `.mcp.json` and Claude Code.** An interactive session of Claude Code asks a person to approve each new server of this file. An interactive session with nobody in front of it then waits at that question. `claude -p` does not ask, and loads the servers. Put this step into "What only a person can do" of the report, and into what stays open in the hand over: "After the merge, start `claude` in the main checkout one time, and approve the server `<name>` of `.mcp.json`. Do it again in each separate clone." Before the merge, the main checkout does not have the new server, and `claude` asks nothing there. Claude Code keeps the approval in `.claude/settings.local.json`, and a linked worktree uses that file of the main checkout. Do not approve a server for the person: write no `enabledMcpjsonServers` and no `enableAllProjectMcpServers` into a settings file. Sources: the pages `mcp`, `settings` and `settings-reference` of `https://code.claude.com/docs/en/`, read 2026-12-30. No test confirmed that one approval is sufficient for the linked worktrees.
+
 ## Install
 
 Install only what the maintainer accepted, at the scope that they chose. Prefer a dependency of the repository to a program on the machine. When a step needs a person, give them the command. Examples are the licence of Xcode, a permission of the operating system, and an emulator image.

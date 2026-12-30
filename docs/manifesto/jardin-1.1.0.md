@@ -1,4 +1,4 @@
-# Jardin 1.0.0: the specification
+# Jardin 1.1.0: the specification
 
 Jardin is a set of skills that prepares a repository for agents. After it, any agent and any person with no context can do the work in the repository and verify it. They have the commands, the tests, the tools, the rules and the skills that the work requires. They do not debug the environment, and they do not invent a rule.
 
@@ -86,10 +86,10 @@ Eighteen items are required, and eight are recommended.
 
 | # | Item, in its recommended form | Level | Proof |
 |---|---|---|---|
-| 14 | **The instruction file.** `AGENTS.md` at the root holds all the text, in fewer than 200 lines. It holds the commands of items 1 and 5 to 7 with the form for a single file, what an agent does not modify, the layers, the areas of item 19, the lines of item 18, and the skills of item 25. The report also proposes one rule for the work: a change updates the documents that it makes false. `CLAUDE.md` at the root is the one line `@AGENTS.md`. No other instruction file holds content | Required | It has fewer than 200 lines and holds each part named here, and the rule on documents only when the maintainer accepted it. Each path in it exists, and each command in it is proven |
+| 14 | **The instruction file.** `AGENTS.md` at the root holds all the text, in fewer than 200 lines. It holds the commands of items 1 and 5 to 7 with the form for a single file, what an agent does not modify, the layers, the areas of item 19, the lines of item 18, and the skills of item 25. The report also proposes one rule for the work: a change updates the documents that it makes false. With Claude Code in use, `CLAUDE.md` at the root is the one line `@AGENTS.md`, as a real file and not a link. No other instruction file holds content | Required | It has fewer than 200 lines and holds each part named here, and the rule on documents only when the maintainer accepted it. Each path in it exists, and each command in it is proven |
 | 15 | **The run skill.** `.agents/skills/run-<name>/SKILL.md`, in fewer than 150 lines, with these parts: setup, start, check, test, operate, evidence, cleanup, and the known pitfalls | Required | Its name has the form `run-<name>`, and it has fewer than 150 lines. The agent executes it from a fresh worktree, line by line as written |
 | 16 | **One written rule per topic.** `docs/standards/<topic>.md`, for each topic that the repository has | Required | Each topic that the repository has, comments and titles included, has its file. Each file states its source: the counts in the code, or the recommendation with its reason |
-| 17 | **A layer document next to the code.** `<layer>/AGENTS.md` in fewer than 60 lines, and `<layer>/CLAUDE.md` with the one line `@AGENTS.md`. Antigravity reads no file in a subfolder, so it gets one rule file in `.agents/rules/` that points to the document | Required, with layers | Each layer that `AGENTS.md` names has its document, and each path in it exists |
+| 17 | **A layer document next to the code.** `<layer>/AGENTS.md` in fewer than 60 lines, and with Claude Code in use `<layer>/CLAUDE.md` with the one line `@AGENTS.md`. Antigravity reads no file in a subfolder, so it gets one rule file in `.agents/rules/` that points to the document | Required, with layers | Each layer that `AGENTS.md` names has its document, and each path in it exists |
 | 18 | **The design source.** `docs/design/DESIGN.md` names the source of truth, the token file, the component library and an index of the screens. One reference image for each main screen, in `docs/design/screens/`. With no design, the running product is the design, and the agent captures each main screen one time. Five lines in `AGENTS.md` tell an agent to open them before work on the interface | Required, with a user interface | `AGENTS.md` names the design source. Each path and each link resolves, and each listed screen has its image |
 | 19 | **The areas that require context beyond the code.** A list in `AGENTS.md`: each area with the person who is responsible, and with what an agent does not modify | Required | The list is in `AGENTS.md`, each area names its person, and the maintainer confirmed it |
 | 20 | **A map of the product.** A table of the features with the route or screen, the folder and the test file of each. A glossary of 10 to 30 terms. Three to six paths that show how a change of each kind is done well | Recommended | Each path exists |
@@ -98,8 +98,8 @@ Eighteen items are required, and eight are recommended.
 
 | # | Item, in its recommended form | Level | Proof |
 |---|---|---|---|
-| 21 | **Skills where each product reads them.** The real folder is `.agents/skills/<name>/`. Claude Code gets a copy in `.claude/skills/<name>/`. Kiro gets a copy in `.kiro/skills/<name>/` where its version requires one. `AGENTS.md` tells an agent that edits a skill to renew its copies | Required, for the products in use | The copies are identical, and the product that executes Jardin lists the skill |
-| 22 | **Agent files.** The source is `.claude/agents/<name>.md`. The agent writes the files for the other products in use from it, for Kiro as JSON. The form for Antigravity is not confirmed | Required, with agent files, for the products in use. For Antigravity, recommended until a test confirms the form | Each file has the text and the tool limits of the source |
+| 21 | **Skills where each product reads them.** The real folder is `.agents/skills/<name>/`. Claude Code gets a copy in `.claude/skills/<name>/`. Kiro gets a copy in `.kiro/skills/<name>/` where its version requires one. A copy is a real folder, and not a link. `AGENTS.md` tells an agent to edit only the real folder, to renew the copies in the same commit, and to compare them with `diff -r` before it | Required, for the products in use | The copies are identical, and the product that executes Jardin lists the skill |
+| 22 | **Agent files.** The source is `.claude/agents/<name>.md`. The agent writes the files for the other products in use from it, for Kiro as JSON. The form for Antigravity is documented, and no test confirmed it | Required, with agent files, for the products in use. For Antigravity, recommended until a test confirms the form | Each file has the text and the tool limits of the source |
 | 23 | **Allow rules for the repository's own commands.** A rule in the repository file of Claude Code and of the terminal program of Grok Build. It permits the commands of items 1, 5, 6, 7 and 9, and nothing else. For the other products, the report gives the maintainer the rule to add by hand | Recommended | The file names only those commands |
 | 24 | **The setup on a new worktree.** Where an agent product, or the tool that creates worktrees for the team, has a setting that executes a command for a new worktree, that command is the setup of item 1. For every other product, the first lines of `AGENTS.md` tell the agent to execute the setup | Required | Where a setting exists: a worktree that the product creates passes item 5 with no manual step. Elsewhere: the lines are at the top of `AGENTS.md` |
 | 25 | **Further skills that fit.** Each with the task that it serves. `AGENTS.md` names a skill that the repository holds, with its path and the moment to read it. A person starts a skill of a user or of a plugin, so the maintainer gets its line in the hand over, and `AGENTS.md` does not name it | Recommended | Each path that `AGENTS.md` gives for such a skill exists. For a skill of a user or of a plugin, the maintainer sees it in the list of commands of the product |
@@ -122,18 +122,22 @@ One real place holds each thing. A product that does not read that place gets th
 
 | Thing | The real place | Claude Code | Grok Build | Antigravity | Kiro |
 |---|---|---|---|---|---|
-| Instruction file | `AGENTS.md` | `CLAUDE.md` with the one line `@AGENTS.md` | Reads it | Reads it | Reads it |
+| Instruction file | `AGENTS.md` | `CLAUDE.md` with the one line `@AGENTS.md`, as a real file | Reads it | Reads it | Reads it |
 | Layer document | `<layer>/AGENTS.md` | `<layer>/CLAUDE.md` with the same line | Its desktop app reads it. Its terminal program does not load it by itself, and opens it when a task needs it | One rule file in `.agents/rules/` | Reads it |
-| Skills | `.agents/skills/<name>/` | A copy in `.claude/skills/<name>/` | Reads it | Reads it | Reads it from version 3.7.1 of its CLI. Before that, and in its IDE: a copy in `.kiro/skills/` |
-| Agent files | `.claude/agents/<name>.md` | Reads it | Reads it | `.agents/agents/<name>.md`, not confirmed | `.kiro/agents/<name>.json` |
-| Configuration of the tool of item 12 | `.mcp.json` | Reads it | Its terminal program reads it. Its desktop app: not confirmed | `.agents/mcp_config.json` | `.kiro/settings/mcp.json` |
+| Skills | `.agents/skills/<name>/` | A copy in `.claude/skills/<name>/`, and no link | Reads it | Reads it | Reads it from version 3.7.1 of its CLI. Before that, and in its IDE: a copy in `.kiro/skills/` |
+| Agent files | `.claude/agents/<name>.md` | Reads it | Reads it | `.agents/agents/<name>.md`, documented and not confirmed by a test | `.kiro/agents/<name>.json` |
+| Configuration of the tool of item 12 | `.mcp.json` | Reads it | Its terminal program reads it. Its desktop app: `.cursor/mcp.json` | `.agents/mcp_config.json` | `.kiro/settings/mcp.json` |
 | Allow rules | None | `.claude/settings.json` | `.grok/config.toml` for its terminal program. For its desktop app, a committed file replaces the list of the person, so the rule is added by hand | No file in a repository | No file for rules. An agent file can permit commands |
 | Setup on a new worktree | The setup command | No setting, only a hook. `.worktreeinclude` copies ignored files | Its terminal program: no setting. Its desktop app: `.cursor/worktrees.json` | Not documented | Not documented |
+| Place of its worktrees | None | `.claude/worktrees/`, in the repository, so `.gitignore` names it | Its terminal program: `~/.grok/worktrees/`. Its desktop app: `~/.cursor/worktrees/` | The data folder of the app, outside the repository | Not documented |
 
-1. The sources are the documentation of each product, read on 2026-12-29, the tests of Jardin, and the installation test of Crisol 1.0.0. Where they differ, the test decides. An example: the documentation of Grok Build says that its terminal program reads `.cursor/worktrees.json`. In the tests, neither `grok -w` nor `grok worktree create` executed the command in that file. The row therefore says "no setting", and the first lines of `AGENTS.md` do the work.
+1. The sources are the documentation of each product, read on 2026-12-30, the tests of Jardin, and the installation test of Crisol 1.0.0. Where they differ, the test decides. An example: the documentation of Grok Build says that its terminal program reads `.cursor/worktrees.json`. In the tests, neither `grok -w` nor `grok worktree create` executed the command in that file. The row therefore says "no setting", and the first lines of `AGENTS.md` do the work.
 2. Grok Build has two surfaces, a terminal program and a desktop app. They read different files for some rows. For example, its desktop app limits an agent file with the field `readonly`, and not with a list of tools. The skill `jardin-products` holds the table for each surface, and it says for each cell whether it was tested.
 3. "Not confirmed" and "not documented" mark what neither source showed.
 4. A text for one product only does not go into `CLAUDE.md`. Grok Build also reads that file.
+5. Claude Code can read `AGENTS.md` by itself from version 2.1.277. `CLAUDE.md` stays, because that read stops when a person adds a `CLAUDE.local.md`, or when a folder above the repository holds a `CLAUDE.md`. The import works in each case.
+6. A link takes the place of no copy and of no `CLAUDE.md`. A clone on Windows gets a text file in place of a link, unless a setting of Git is on.
+7. `.gitignore` names only a place of worktrees that is in the repository.
 
 ## What happens to what exists
 
@@ -164,6 +168,7 @@ Some rules of a repository are in no document. The code follows them, and a new 
 | The code follows more than one pattern | The agent reports each with its count, and it recommends one. The maintainer decides which one applies to new code. Old code changes only when a change touches it |
 | The code shows no pattern, or the repository is new | The agent recommends the rule that fits the repository best, with its reason. It chooses from the recommendations of the default standard. It takes another rule where the stack, the size or the product of the repository calls for one. The maintainer approves it or adjusts it |
 | The repository does not have the topic | No rule is needed |
+| The topic is titles, and the log is short | A log of fewer than 20 titles shows no rule by itself. The agent recommends `type(scope): text` |
 
 1. A default standard is a list of recommendations, and not one fixed text. For each point, it gives the usual choice and the conditions under which another choice fits better. It also states the signals of an existing rule for its topic, strongest first, and the decisions that only the repository can make.
 2. When the code follows one pattern well and a well-known practice advises against it, the report says so in one line. The pattern of the code stays the rule unless the maintainer decides otherwise.
@@ -259,7 +264,7 @@ Jardin is a set of small skills with one entry, in the manner of pstack. Each sk
 1. Each skill has a description that says when to use it, so that a person or an agent can find it and call it alone.
 2. The entry skill names each other skill with the moment at which the agent reads it. It reads a skill by its path, so that the set works in every agent product.
 3. The entry skill has fewer than 150 lines, and each other skill has fewer than 200. A table that only one moment requires is a reference file of its skill.
-4. Only a person starts the entry skill. An agent does not start a preparation on its own initiative. Claude Code and Grok Build have a field that prevents a start by the agent. Antigravity and Kiro have none, so the entry skill also states the rule in its text. `jardin-check` changes nothing, and an agent can call it.
+4. An agent can start the entry skill when the person asks for it. It does not start a preparation on its own initiative, and the entry skill states this rule in its text. `jardin-check` changes nothing, and an agent can call it at any time.
 5. Each default standard is one skill. Its source is the default standard of Crisol 1.0.0 for that topic. It holds the recommendations, the signals of an existing rule, and the decisions that only a repository can make. The file that it writes for a repository keeps the numbered lines, the test line and the weight line. Any review can use them, and the review of Crisol reads them. It names no command and no file of Crisol.
 6. A skill of the set is text. The set ships no program. When the agent counts patterns, it writes a throwaway script and removes it.
 7. `jardin-skills` proposes only from a table that it holds. The table maps a trait of a repository to a skill that serves it. A skill is not in the table in three cases: it starts a lifecycle of its own, it commits or merges, or it contradicts a standard of the repository.
@@ -274,6 +279,7 @@ Jardin is a set of small skills with one entry, in the manner of pstack. Each sk
 | Two principles on tests and proof | `principle-test-behavior-not-implementation`, `principle-prove-it-works` | Includes them as reference files of `jardin-tests`, with the licence notice |
 | The method for a skill that verifies a product | `create-verification-skill`, `maintain-verification-skill` | Adapts it for the run skill: read the repository before the person, and a skill that was not executed is a draft. Jardin adds the checks, the tests, the proof from a fresh worktree and the limit of 150 lines |
 | The rules for the text of a skill | The playbook `authoring-a-skill` | Adapts them for the run skill and for the skills of the set |
+| The rules for clear sentences and the signs of machine-written text | `technical-writing`, `unslop` | Adapts them into one reference file of `jardin`, with the licence notice. The agent reads it before it writes the first text of a preparation |
 | The method that finds repeated mistakes and removes instruction text that a tool already enforces | `correct`, `no-prose` | Adapts it for the conventions and for a short instruction file |
 | Four principles on the design of the code | `principle-boundary-discipline`, `principle-type-system-discipline`, `principle-model-the-domain`, `principle-minimize-reader-load` | Includes them as reference files of `jardin-conventions`, with the licence notice. The agent reads them before each recommendation on the design of the code, and each default standard follows them |
 | The rules against a bad test | `tdd` | Adapts them. It does not adopt the rule that skips an end-to-end test because it is slow |
@@ -282,8 +288,8 @@ Jardin is a set of small skills with one entry, in the manner of pstack. Each sk
 | Skills that do not fit | `poteto-mode` with its other playbooks, `swarm`, `arena`, `figure-it-out` and `automate-me` have a lifecycle of their own, or they commit and merge. `no-comments` contradicts a rule that a repository can have. Seventeen principles, `setup-pstack`, `reflect` and the chat skills concern habits of work and pstack itself | Leaves them out |
 
 1. pstack has no rule for SQL tables, for an HTTP API or for names, no order of preference for tests, and no method for mutation testing. Jardin writes these parts new.
-2. Jardin names `technical-writing` with `unslop` at the report and does not include them, because they serve the work on the product, and not its preparation.
-3. One more principle of pstack turns a repeated instruction into a lint rule. It belongs to the guards, which are not in 1.0.0.
+2. Jardin uses the rules of `technical-writing` and `unslop` for its own texts. It also names the two skills at the report where the repository has public or many long documents, because the work on the product needs them there.
+3. One more principle of pstack turns a repeated instruction into a lint rule. It belongs to the guards, which are not in 1.1.0.
 
 ## The steps
 
@@ -320,7 +326,7 @@ Jardin has two planned stops: the report and the hand over. With two iterations,
 ### Write, tools and prove
 
 1. The agent writes on a branch of its own, in a worktree. It does not write on the default branch.
-2. The agent writes only what the report listed and the maintainer accepted.
+2. The agent writes only what the report listed and the maintainer accepted. It follows the writing guide of the entry skill.
 3. A correction of the environment makes an item of group A or B pass from a fresh worktree. Each correction is one commit of its own, so that the maintainer can read it and revert it alone.
 4. A correction does not change what the product does for its users.
 5. The agent installs a tool or a skill only when the maintainer accepted it, and at the scope that the maintainer chose.
@@ -388,7 +394,7 @@ The set is complete when four things are shown. [The test report](../test-report
 3. With Crisol, a first run passed its check of the environment in each.
 4. Each skill of the set was called alone one time. The entry skill is the exception, because it calls the others.
 
-## Not in 1.0.0
+## Not in 1.1.0
 
 | Matter | Why not |
 |---|---|
@@ -403,7 +409,7 @@ These choices rest on judgement.
 |---|---|
 | 18 items required, 8 recommended | A repository can be ready with no end-to-end test, no map and no method |
 | Allow rules only with consent | They permit the commands of the repository and nothing else. Jardin writes no rule that denies an action |
-| Copies of skills for Claude Code, and no links | A link also worked in one test on Linux. Other systems have no test |
+| Copies of skills for Claude Code, and no links | A link also worked in one test on Linux. A clone on Windows gets a text file in its place, and most products do not document links |
 | The record of a preparation is committed | `docs/preparation.md` holds the state of each item and the declined forms, so that a later check does not propose them again |
 | A change updates the documents that it makes false | It is a proposal at the report, and the maintainer can decline it |
 | `AGENTS.md` names only skills that the repository holds | An agent cannot start a skill that only a person has |
@@ -411,4 +417,5 @@ These choices rest on judgement.
 | A check that cannot accept a single file is permitted | The instruction file says why |
 | A new project with no feature stays "prepared, tests pending" | Jardin does not write the product, so no journey exists before the first feature |
 | `interrogate` is a file that Jardin writes, and not one of the 17 skills | It goes only into a repository where a wrong change is costly. An agent starts it by itself at two moments |
+| A log of fewer than 20 titles shows no rule | A few plain titles at the start of a project are a coincidence, and not a decision of the team |
 | The limits of 60, 150 and 200 lines | They keep short what every session reads |

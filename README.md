@@ -6,7 +6,7 @@ It is for a person who maintains a repository and lets coding agents work in it.
 
 Jardin is a set of 17 skills, and a skill is a text that an agent reads. You install the set for your user, and you start it in a repository. It serves any way of work. Its report recommends one method, [Crisol](https://github.com/Kavori/crisol), as a separate point, and you can decline it. The same organization publishes Jardin and Crisol.
 
-**Status:** version 1.0.0. It has not been used in a real repository yet. Tested with Claude Code 2.1.358 and the terminal program of Grok Build 1.0.112, on Linux, in throwaway repositories. Not tested: macOS, the desktop app of Grok Build, Antigravity and Kiro. The files for these products follow their documentation. [The test report](docs/test-report.md) has the results and the limits.
+**Status:** version 1.1.0. The test sessions used the texts of 1.0.0, with Claude Code 2.1.358 and the terminal program of Grok Build 1.0.112, on Linux, in throwaway repositories. No session tested the changes of 1.1.0. Not tested: macOS, the desktop app of Grok Build, Antigravity and Kiro. The files for these products follow their documentation. [The test report](docs/test-report.md) has the results and the limits.
 
 ## What happens when you start it
 
@@ -64,7 +64,7 @@ The agent runs the setup, the start and the tests of your repository, and it use
 
 1. [Install the set](INSTALL.md).
 2. Open Claude Code or Grok Build at the root of a repository.
-3. Type `/jardin`.
+3. Type `/jardin`, or ask the agent to prepare the repository with Jardin.
 
 Later, ask for `jardin-check`. It tells you whether the repository is still ready, and it changes nothing.
 
@@ -73,7 +73,7 @@ Later, ask for `jardin-check`. It tells you whether the repository is still read
 | Path | Content |
 |---|---|
 | `skills/` | The set. Only this folder is installed |
-| `docs/manifesto/jardin-1.0.0.md` | The specification |
+| `docs/manifesto/jardin-1.1.0.md` | The specification |
 | `docs/test-report.md` | What was tested, and what was not |
 | `tests/` | The check of the set and the driver of the test sessions, with [a guide](tests/README.md) |
 | `CHANGELOG.md` | The changes of each version |

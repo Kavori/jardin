@@ -1,6 +1,6 @@
 # Jardin
 
-This repository holds a set of 17 skills that prepares a repository for agents. The specification is `docs/manifesto/jardin-1.0.0.md`.
+This repository holds a set of 17 skills that prepares a repository for agents. The specification is `docs/manifesto/jardin-1.1.0.md`.
 
 ## This repository is public
 
@@ -9,7 +9,7 @@ Everything here is public: files, commit messages, branch names and pull request
 ## Layout
 
 - `skills/`: the set. Only this folder is installed. `skills/jardin/SKILL.md` is the entry, and `skills/jardin/references/list.md` holds the 26 items.
-- `skills/jardin/VERSION`: the one place of the version number.
+- `skills/jardin/VERSION`: the version number. The name and the title of the specification, `README.md`, `INSTALL.md`, `CHANGELOG.md` and the examples of the report, the hand over and the observed rule repeat it, and the check compares them.
 - `docs/test-report.md`: what was tested, and what was not.
 - `tests/check_set.py`: the check of the set. `tests/sessions/`: the driver of the test sessions, the sources of the throwaway repositories and their answer keys. `tests/README.md` explains both. Nothing under `tests/` is installed.
 

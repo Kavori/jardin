@@ -1,4 +1,4 @@
-# Install Jardin 1.0.0
+# Install Jardin 1.1.0
 
 You install the set one time for your user, by hand. It then works in every repository on your machine. Do not copy it into a repository.
 
@@ -12,7 +12,7 @@ Clone the repository at the version that you want:
 
 ```sh
 git clone https://github.com/Kavori/jardin
-git -C jardin checkout v1.0.0
+git -C jardin checkout v1.1.0
 JARDIN="$PWD/jardin"
 ```
 
@@ -84,7 +84,7 @@ Then do steps 1 to 3 again. Step 1 removes the old copy.
 
 Open your agent product at the root of a repository, and ask for the preparation. In Claude Code and in Grok Build, type `/jardin`. In another product, write "Prepare this repository with Jardin".
 
-The skill starts only when a person asks. It first gives a report, and it changes nothing before you answer.
+The agent can start the skill when you ask for it. It does not start a preparation by itself. It first gives a report, and it changes nothing before you answer.
 
 To examine a repository that is already prepared, ask for `jardin-check`. It changes nothing.
 

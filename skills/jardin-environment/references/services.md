@@ -26,7 +26,7 @@ Rules:
 1. One command, after the migrations, and a part of the setup.
 2. It can run again. It inserts what is absent, or it replaces only its own rows, which have fixed ids.
 3. It creates the smallest set of data in which each main screen or route shows something real.
-4. It stops when the address of the database is not local.
+4. It stops when the address of the database is not local, and it always refuses to run against production. A local setup that uses public test keys, for example the known accounts of a local blockchain node, stays off public chains.
 5. Dates are fixed, or relative to today when the product filters by date. Say which one in the run skill.
 
 ## The test users
