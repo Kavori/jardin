@@ -1,8 +1,18 @@
 # Changelog
 
+## 1.2.0
+
+Support for the current Kiro. Sessions with Kiro CLI 3.14.0 and Kiro IDE 1.7.76 ran the texts of 1.1.0 on macOS, and these changes follow from them and from the documentation of Kiro, read on 2026-12-30. The texts of 1.2.0 then had one check, in Kiro CLI 3.14.0 from `~/.agents/skills/`: all 17 skills loaded, and `jardin-products` asked for no copy in `.kiro/skills/`. No complete preparation ran with them. [The test report](docs/test-report.md) has the results and the limits.
+
+- **Skills of a repository.** Kiro CLI from 3.7.1 and the current Kiro IDE read `.agents/skills/`, so Jardin makes no copy in `.kiro/skills/` for them. Only an older Kiro gets that copy.
+- **Repositories with both folders.** They keep working. `jardin-check` still compares `.kiro/skills/` when it exists, because Kiro CLI loads that copy in place of the real folder. `jardin-products` proposes to remove a copy that nobody needs, and removes it only with consent.
+- **Installation.** The folder for the current Kiro is `~/.agents/skills/`. `~/.kiro/skills/` is for an older version. When you change the folder, do step 1 of `INSTALL.md` first, because an old copy in `~/.kiro/skills/` hides the new one.
+- **Agent files.** `jardin-products` and `jardin-check` run `kiro-cli agent validate --path <file>` for each `.json` file. The texts now say that a review agent with a shell can still write a file, and that only its rule holds it back.
+- **Tool configuration.** Kiro denies its own agent each write to `.kiro/settings/`. When Kiro executes Jardin, the maintainer gets the text of `.kiro/settings/mcp.json` and adds the file.
+
 ## 1.1.0
 
-No test session ran with these changes. They rest on the documentation of each product, read on 2026-12-30, and on the check of the set.
+At its release, no test session had run with these changes. They rest on the documentation of each product, read on 2026-12-30, and on the check of the set.
 
 - **Instruction files and copies.** The form stays: `AGENTS.md` holds the text, `CLAUDE.md` imports it with one line, and Claude Code gets a real copy of each skill. `jardin-products` now gives the reasons. Claude Code can read `AGENTS.md` by itself, but a personal `CLAUDE.local.md` stops that. A clone on Windows gets a text file in place of a link. `jardin-check` now also finds links, and says which side of a different copy is newer.
 - **Edited skills.** The line for `AGENTS.md` now says to edit only `.agents/skills/<name>/`, gives one command that renews the copy in the same commit, and asks for `diff -r` before the commit. Jardin recommends the same comparison in the check command of the repository.

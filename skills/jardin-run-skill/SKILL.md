@@ -71,7 +71,7 @@ When you cannot correct a failure, revert the commit of the skill, and report it
 A product that does not read `.agents/skills/` gets a copy of the skill. After each change of the skill:
 
 1. Edit only `.agents/skills/run-<name>/`, and never a copy.
-2. Renew each copy in the same commit. For Claude Code: `rm -rf .claude/skills/run-<name> && cp -R .agents/skills/run-<name> .claude/skills/run-<name>`. For a copy in `.kiro/skills/`, do the same there.
+2. Renew each copy in the same commit. For Claude Code: `rm -rf .claude/skills/run-<name> && cp -R .agents/skills/run-<name> .claude/skills/run-<name>`. For a copy in `.kiro/skills/`, which only an older Kiro needs, do the same there.
 3. Before you commit, compare: `diff -r .agents/skills/run-<name> .claude/skills/run-<name>` must print nothing.
 
 `../jardin-products/SKILL.md`, item 21, says which products need a copy. It also has the line for `AGENTS.md`, and the comparison for the check command of the repository.

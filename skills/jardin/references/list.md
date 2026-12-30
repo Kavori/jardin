@@ -187,7 +187,7 @@ In a repository with more than one product, items 3, 4, 5 and 12 apply to each p
 
 ### 21. Skills where each product reads them
 
-- **Form:** The real folder is `.agents/skills/<name>/`. Claude Code gets a copy in `.claude/skills/<name>/`. Kiro gets a copy in `.kiro/skills/<name>/` where its version requires one. A copy is a real folder, and not a link. `AGENTS.md` tells an agent to edit only the real folder, to renew the copies in the same commit, and to compare them with `diff -r` before it.
+- **Form:** The real folder is `.agents/skills/<name>/`. Claude Code gets a copy in `.claude/skills/<name>/`. Current Kiro reads the real folder. Only an older version of Kiro gets a copy, in `.kiro/skills/<name>/`. A copy is a real folder, and not a link. `AGENTS.md` tells an agent to edit only the real folder, to renew the copies in the same commit, and to compare them with `diff -r` before it.
 - **Level:** Required, for the products in use.
 - **Proof:** The copies are identical, and the product that executes Jardin lists the skill.
 - **Source:** The documentation of each product and the installation test of Crisol 1.0.0, in `../../jardin-products/`.

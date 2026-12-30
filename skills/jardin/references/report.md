@@ -46,7 +46,7 @@ For the design of the code (item 16), another form is not a fault. The pattern o
 The repository and its numbers are invented.
 
 ```markdown
-# Jardin 1.1.0: report for tablon
+# Jardin 1.2.0: report for tablon
 
 State now: not ready. 2 of the 17 required items that apply pass. Nothing is changed yet.
 

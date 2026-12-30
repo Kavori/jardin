@@ -50,8 +50,9 @@ The real folder is `.agents/skills/<name>/`.
 | Grok Build, terminal | `.agents/skills/`, and also `.claude/skills/`. With both, it lists the skill one time | Tested, 1.0.112 |
 | Grok Build, desktop | `.agents/skills/`, and also `.claude/skills/` | Documented. Whether it lists a skill with a copy one time is not confirmed |
 | Antigravity | `.agents/skills/` | Documented |
-| Kiro CLI, from 3.7.1 | `.agents/skills/`, and also `.kiro/skills/`. For one name, the skill in `.kiro/skills/` wins, so an old copy there hides the real one | Documented |
-| Kiro CLI before 3.7.1, Kiro IDE | `.kiro/skills/<name>/`: a copy | Documented |
+| Kiro CLI, from 3.7.1 | `.agents/skills/`, and also `.kiro/skills/`. It needs no copy. For one name, the skill in `.kiro/skills/` wins, so an old copy there hides the real one | Tested, 3.14.0, on macOS. The first version is documented |
+| Kiro IDE, current | `.agents/skills/`, and also `.kiro/skills/`. It needs no copy. With both, its panel "Agent Steering & Skills" lists the skill two times | Tested, 1.7.76, on macOS. The documentation names `.agents/skills/` only for the CLI, so for the IDE this test is the only source |
+| Kiro CLI before 3.7.1, and an older Kiro IDE that does not list the skills of `.agents/skills/` | `.kiro/skills/<name>/`: a copy | Documented |
 
 ## Why an import and copies
 
@@ -77,7 +78,7 @@ The source is `.claude/agents/<name>.md`.
 | Grok Build, terminal | `.claude/agents/<name>.md` | Tested, 1.0.112: the agent runs. With `tools: Read`, it gets `read_file`, `search_tool` and `use_tool`, and it reports no tool for an edit. That limit is its own statement, and no test tried an edit |
 | Grok Build, desktop | `.claude/agents/<name>.md`. It ignores the list of tools, and limits the agent with the field `readonly` | Documented |
 | Antigravity | `.agents/agents/<name>.md` | Documented, and not confirmed by a test: `agy agents` 1.6.4 listed nothing in the installation test of Crisol 1.0.0, and 1.6.5 listed nothing in a new test folder on 2026-12-30 |
-| Kiro | `.kiro/agents/<name>.json` | Tested, 3.5.0, in the installation test of Crisol 1.0.0: it validated only JSON. The documentation permits JSON and Markdown |
+| Kiro | `.kiro/agents/<name>.json` | CLI: tested, 3.14.0. `kiro-cli agent list` names the agent, and `kiro-cli agent validate --path <file>` accepts JSON and refuses Markdown. The documentation permits both. IDE: documented |
 
 ## The configuration of the tool that operates the product
 
@@ -87,7 +88,7 @@ The source is `.claude/agents/<name>.md`.
 | Grok Build, terminal | `.mcp.json` | Tested, 1.0.112: a session called its tool |
 | Grok Build, desktop | `.cursor/mcp.json` | Documented |
 | Antigravity | `.agents/mcp_config.json` | Documented |
-| Kiro | `.kiro/settings/mcp.json` | Documented |
+| Kiro | `.kiro/settings/mcp.json`. Kiro denies its own agent each write to `.kiro/settings/`, so a person adds the file when Kiro executes Jardin | Documented |
 
 ## Allow rules
 
@@ -139,7 +140,7 @@ Where no setting exists, the first lines of `AGENTS.md` tell the agent to execut
 | Claude Code | The allow rules of `.claude/settings.json`. The trust of the main checkout also covers its worktrees | Documented |
 | Grok Build, terminal | `AGENTS.md`, the skills, the allow rules and the servers of the repository | Tested, 1.0.112, for `AGENTS.md` and the skills |
 | Antigravity | The agent files | Documented |
-| Kiro | The agent files, the skills and the steering files, in the IDE | Documented |
+| Kiro | The agent files, the skills, the steering files and the servers of the repository, in the IDE and in an interactive session of the CLI | Documented |
 
 ## Sources
 

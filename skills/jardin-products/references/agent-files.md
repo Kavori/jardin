@@ -38,6 +38,10 @@ You review a change of the catalogue. Make no edit. Return each finding with its
 
 When the source names no tool, it has all of them. Then write all four.
 
+Check each file: `kiro-cli agent validate --path .kiro/agents/<name>.json` exits 0. Version 3.14.0 requires `--path`, and it refuses a Markdown file.
+
+A review agent with `shell` can still write a file with a command. In a test with 3.14.0, such agents refused an edit and named their rule. No block of the product did that. Keep "Make no edit" in the text, and write `shell` only when the source has Bash.
+
 ## Antigravity: `.agents/agents/<name>.md`
 
 The form is documented, and no test confirmed it. Write it only when Antigravity is in use, and tell the maintainer that the item is recommended for this product, and not required.
@@ -61,4 +65,4 @@ You review a change of the catalogue. Make no edit. Return each finding with its
 
 For another tool, look up the name in the documentation of the installed version, and do not guess it. A wrong name can stop the agent.
 
-Sources: `https://code.claude.com/docs/en/sub-agents`, `https://kiro.dev/docs/custom-agents/configuration-reference` and `https://antigravity.google/docs/subagents`, read 2026-12-30, and the agent files of Crisol 1.0.0.
+Sources: `https://code.claude.com/docs/en/sub-agents`, `https://kiro.dev/docs/custom-agents/configuration-reference` and `https://antigravity.google/docs/subagents`, read 2026-12-30, the agent files of Crisol 1.0.0, and the test of Kiro CLI 3.14.0 on 2026-12-30.

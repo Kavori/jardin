@@ -1,4 +1,4 @@
-# Jardin 1.1.0: the specification
+# Jardin 1.2.0: the specification
 
 Jardin is a set of skills that prepares a repository for agents. After it, any agent and any person with no context can do the work in the repository and verify it. They have the commands, the tests, the tools, the rules and the skills that the work requires. They do not debug the environment, and they do not invent a rule.
 
@@ -98,7 +98,7 @@ Eighteen items are required, and eight are recommended.
 
 | # | Item, in its recommended form | Level | Proof |
 |---|---|---|---|
-| 21 | **Skills where each product reads them.** The real folder is `.agents/skills/<name>/`. Claude Code gets a copy in `.claude/skills/<name>/`. Kiro gets a copy in `.kiro/skills/<name>/` where its version requires one. A copy is a real folder, and not a link. `AGENTS.md` tells an agent to edit only the real folder, to renew the copies in the same commit, and to compare them with `diff -r` before it | Required, for the products in use | The copies are identical, and the product that executes Jardin lists the skill |
+| 21 | **Skills where each product reads them.** The real folder is `.agents/skills/<name>/`. Claude Code gets a copy in `.claude/skills/<name>/`. Current Kiro reads the real folder. Only an older version of Kiro gets a copy, in `.kiro/skills/<name>/`. A copy is a real folder, and not a link. `AGENTS.md` tells an agent to edit only the real folder, to renew the copies in the same commit, and to compare them with `diff -r` before it | Required, for the products in use | The copies are identical, and the product that executes Jardin lists the skill |
 | 22 | **Agent files.** The source is `.claude/agents/<name>.md`. The agent writes the files for the other products in use from it, for Kiro as JSON. The form for Antigravity is documented, and no test confirmed it | Required, with agent files, for the products in use. For Antigravity, recommended until a test confirms the form | Each file has the text and the tool limits of the source |
 | 23 | **Allow rules for the repository's own commands.** A rule in the repository file of Claude Code and of the terminal program of Grok Build. It permits the commands of items 1, 5, 6, 7 and 9, and nothing else. For the other products, the report gives the maintainer the rule to add by hand | Recommended | The file names only those commands |
 | 24 | **The setup on a new worktree.** Where an agent product, or the tool that creates worktrees for the team, has a setting that executes a command for a new worktree, that command is the setup of item 1. For every other product, the first lines of `AGENTS.md` tell the agent to execute the setup | Required | Where a setting exists: a worktree that the product creates passes item 5 with no manual step. Elsewhere: the lines are at the top of `AGENTS.md` |
@@ -124,7 +124,7 @@ One real place holds each thing. A product that does not read that place gets th
 |---|---|---|---|---|---|
 | Instruction file | `AGENTS.md` | `CLAUDE.md` with the one line `@AGENTS.md`, as a real file | Reads it | Reads it | Reads it |
 | Layer document | `<layer>/AGENTS.md` | `<layer>/CLAUDE.md` with the same line | Its desktop app reads it. Its terminal program does not load it by itself, and opens it when a task needs it | One rule file in `.agents/rules/` | Reads it |
-| Skills | `.agents/skills/<name>/` | A copy in `.claude/skills/<name>/`, and no link | Reads it | Reads it | Reads it from version 3.7.1 of its CLI. Before that, and in its IDE: a copy in `.kiro/skills/` |
+| Skills | `.agents/skills/<name>/` | A copy in `.claude/skills/<name>/`, and no link | Reads it | Reads it | Reads it, from version 3.7.1 of its CLI and in its current IDE, tested with 1.7.76. An older version: a copy in `.kiro/skills/` |
 | Agent files | `.claude/agents/<name>.md` | Reads it | Reads it | `.agents/agents/<name>.md`, documented and not confirmed by a test | `.kiro/agents/<name>.json` |
 | Configuration of the tool of item 12 | `.mcp.json` | Reads it | Its terminal program reads it. Its desktop app: `.cursor/mcp.json` | `.agents/mcp_config.json` | `.kiro/settings/mcp.json` |
 | Allow rules | None | `.claude/settings.json` | `.grok/config.toml` for its terminal program. For its desktop app, a committed file replaces the list of the person, so the rule is added by hand | No file in a repository | No file for rules. An agent file can permit commands |
@@ -138,6 +138,7 @@ One real place holds each thing. A product that does not read that place gets th
 5. Claude Code can read `AGENTS.md` by itself from version 2.1.277. `CLAUDE.md` stays, because that read stops when a person adds a `CLAUDE.local.md`, or when a folder above the repository holds a `CLAUDE.md`. The import works in each case.
 6. A link takes the place of no copy and of no `CLAUDE.md`. A clone on Windows gets a text file in place of a link, unless a setting of Git is on.
 7. `.gitignore` names only a place of worktrees that is in the repository.
+8. A repository with a copy in `.kiro/skills/` keeps working. The CLI of Kiro loads that copy in place of the real folder, and its IDE lists the skill two times. The copy therefore stays equal, or it goes away with the consent of the maintainer.
 
 ## What happens to what exists
 
@@ -289,7 +290,7 @@ Jardin is a set of small skills with one entry, in the manner of pstack. Each sk
 
 1. pstack has no rule for SQL tables, for an HTTP API or for names, no order of preference for tests, and no method for mutation testing. Jardin writes these parts new.
 2. Jardin uses the rules of `technical-writing` and `unslop` for its own texts. It also names the two skills at the report where the repository has public or many long documents, because the work on the product needs them there.
-3. One more principle of pstack turns a repeated instruction into a lint rule. It belongs to the guards, which are not in 1.1.0.
+3. One more principle of pstack turns a repeated instruction into a lint rule. It belongs to the guards, which are not in 1.2.0.
 
 ## The steps
 
@@ -394,7 +395,7 @@ The set is complete when four things are shown. [The test report](../test-report
 3. With Crisol, a first run passed its check of the environment in each.
 4. Each skill of the set was called alone one time. The entry skill is the exception, because it calls the others.
 
-## Not in 1.1.0
+## Not in 1.2.0
 
 | Matter | Why not |
 |---|---|

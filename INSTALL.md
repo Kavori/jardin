@@ -1,10 +1,10 @@
-# Install Jardin 1.1.0
+# Install Jardin 1.2.0
 
 You install the set one time for your user, by hand. It then works in every repository on your machine. Do not copy it into a repository.
 
 ## What you need
 
-- Git, and a terminal on macOS or Linux. No agent session ran on macOS.
+- Git, and a terminal on macOS or Linux. On macOS, agent sessions ran only in Kiro.
 - Claude Code, Grok Build, Antigravity or Kiro.
 - A network connection, for the clone.
 
@@ -12,7 +12,7 @@ Clone the repository at the version that you want:
 
 ```sh
 git clone https://github.com/Kavori/jardin
-git -C jardin checkout v1.1.0
+git -C jardin checkout v1.2.0
 JARDIN="$PWD/jardin"
 ```
 
@@ -44,7 +44,8 @@ Use the row of each product that you work with. The 17 folders stay side by side
 | Grok Build, terminal | `~/.claude/skills/` when you also use Claude Code. Otherwise `~/.agents/skills/` | 1.0.112, in a session |
 | Grok Build, desktop | `~/.agents/skills/` | Not tested. The folder comes from its documentation |
 | Antigravity | `~/.agents/skills/` | Not tested. The folder comes from its documentation |
-| Kiro | `~/.kiro/skills/` | Not tested. The folder comes from its documentation |
+| Kiro CLI from 3.7.1, and the current Kiro IDE | `~/.agents/skills/` | On macOS. CLI 3.14.0: all 17 skills loaded, and one session ran `jardin-products`. IDE 1.7.76: it listed other skills of the user from this folder, and no session ran Jardin from it |
+| An older Kiro that does not read `~/.agents/skills/` | `~/.kiro/skills/` | On macOS. CLI 3.14.0 and IDE 1.7.76: sessions ran Jardin 1.1.0 from this folder. No older version was tested |
 
 These commands are for `~/.claude/skills`. For another folder, replace that path in the copy, and in the count and the comparison of step 3:
 
@@ -54,6 +55,8 @@ cp -R "$JARDIN"/skills/* ~/.claude/skills/
 ```
 
 Grok Build reads both `~/.claude/skills/` and `~/.agents/skills/`. When you need both folders, put the same version into each one.
+
+For Kiro, use one of its two folders and not both. In its CLI, a skill in `~/.kiro/skills/` wins over the skill with the same name in `~/.agents/skills/`, so an old copy there hides the new one. Step 1 removes it. The CLI does not read `~/.claude/skills/`.
 
 ## 3. Check the installation
 
@@ -69,7 +72,7 @@ Grok Build reads both `~/.claude/skills/` and `~/.agents/skills/`. When you need
    diff -r "$JARDIN/skills" ~/.claude/skills
    ```
 
-3. Start a new session of your product. In Claude Code, type `/jardin`: the command appears. In Grok Build, run `grok inspect`: it lists the 17 names. In Antigravity and in Kiro, look for the skill `jardin` in the product. Nobody tested this.
+3. Start a new session of your product. In Claude Code, type `/jardin`: the command appears. In Grok Build, run `grok inspect`: it lists the 17 names. In Kiro CLI, type `/`: the list of commands names `jardin`. In Kiro IDE, the panel "Agent Steering & Skills" lists it with your global skills. In Antigravity, look for the skill `jardin` in the product. Nobody tested this in Antigravity.
 
 ## Update
 
