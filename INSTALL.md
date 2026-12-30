@@ -44,7 +44,7 @@ Use the row of each product that you work with. The 17 folders stay side by side
 | Grok Build, terminal | `~/.claude/skills/` when you also use Claude Code. Otherwise `~/.agents/skills/` | 1.0.112, in a session |
 | Grok Build, desktop | `~/.agents/skills/` | Not tested. The folder comes from its documentation |
 | Antigravity | `~/.agents/skills/` | Not tested. The folder comes from its documentation |
-| Kiro CLI from 3.7.1, and the current Kiro IDE | `~/.agents/skills/` | On macOS. CLI 3.14.0: all 17 skills loaded, and one session ran `jardin-products`. IDE 1.7.76: it listed other skills of the user from this folder, and no session ran Jardin from it |
+| Kiro CLI from 3.7.1, and the current Kiro IDE | `~/.agents/skills/` | On macOS. CLI 3.14.0: all 17 skills loaded, and one session ran `jardin-products`. IDE 1.7.76: its code scans this folder and `~/.kiro/skills/`, and its log recorded a scan of a skill in this folder. No session of the IDE ran Jardin from it |
 | An older Kiro that does not read `~/.agents/skills/` | `~/.kiro/skills/` | On macOS. CLI 3.14.0 and IDE 1.7.76: sessions ran Jardin 1.1.0 from this folder. No older version was tested |
 
 These commands are for `~/.claude/skills`. For another folder, replace that path in the copy, and in the count and the comparison of step 3:

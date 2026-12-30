@@ -21,16 +21,16 @@ This round is smaller than the first one. This page gives no answer key, no coun
 |---|---|---|
 | Does it read the skills of a repository in `.agents/skills/`? | Yes | Yes. Each skill appears one time and works |
 | What happens with a second copy in `.kiro/skills/`? | The copy in `.kiro/skills/` wins. The documentation says the same | The panel "Agent Steering & Skills" lists the skill two times |
-| Does it read the skills of the user in `~/.agents/skills/`? | Yes, they loaded | Yes, the global panel lists them |
+| Does it read the skills of the user in `~/.agents/skills/`? | Yes, they loaded | Its code scans this folder, and its log recorded a scan of a skill there. No session ran Jardin from it |
 | Does it read the skills of the user in `~/.kiro/skills/`? | Yes. All 17 skills of Jardin loaded | Yes. Jardin loaded |
-| Does it read `~/.claude/skills/`? | No | Not tested |
+| Does it read `~/.claude/skills/`? | No | Not tested. The code of its skill scan does not name this folder |
 | Does it load `.kiro/agents/<name>.json`? | Yes. `kiro-cli agent list` names the agent | Not tested |
 
 `kiro-cli agent validate --path <file>` accepts the example of `jardin-products`, and it refuses a Markdown agent file. Without `--path`, it stops with an error.
 
 Review agents that had only read tools and a shell refused an edit, and named their rule. A shell can still write a file, so this limit is the text of the agent and not a block of the product.
 
-The Kiro documentation names `.agents/skills/` and `~/.agents/skills/` only for the CLI, from version 3.7.1. For the IDE, the test of 1.7.76 is the only source.
+The Kiro documentation names `.agents/skills/` and `~/.agents/skills/` only for the CLI, from version 3.7.1. For the IDE, the sources are the test of 1.7.76 and the code of that version. The code scans `.agents/skills/` and `.kiro/skills/` in a repository, and `~/.agents/skills/` and `~/.kiro/skills/` for the user. The log of the IDE on 2026-12-30 has a warning from this scan about a skill in `~/.agents/skills/`: its name was not the name of its folder. The code still loads such a skill.
 
 ### What Jardin did with the texts of 1.1.0
 
@@ -60,7 +60,7 @@ After this check, one line in `jardin-check` and one in `jardin-products` change
 
 - **A preparation with the texts of 1.2.0.** They had only the one check above.
 - **Linux and Windows.**
-- **Jardin from `~/.agents/skills/` in the IDE.** The IDE listed other skills of the user from this folder. No session of the IDE ran Jardin from it. In the CLI, only the one check above did.
+- **Jardin from `~/.agents/skills/` in the IDE.** The code of IDE 1.7.76 scans this folder, and its log recorded a scan of a skill there. No session of the IDE ran Jardin from it. In the CLI, only the one check above did.
 - **A complete preparation in the CLI.**
 - **A run of the CLI with no person in front of it.** Jardin waits for an answer after its report, and this round does not cover such a run.
 - **An older Kiro that needs a copy in `.kiro/skills/`.** The first version of the IDE that reads `.agents/skills/` is not known, because the documentation names this folder only for the CLI.

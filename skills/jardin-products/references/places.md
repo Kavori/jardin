@@ -51,7 +51,7 @@ The real folder is `.agents/skills/<name>/`.
 | Grok Build, desktop | `.agents/skills/`, and also `.claude/skills/` | Documented. Whether it lists a skill with a copy one time is not confirmed |
 | Antigravity | `.agents/skills/` | Documented |
 | Kiro CLI, from 3.7.1 | `.agents/skills/`, and also `.kiro/skills/`. It needs no copy. For one name, the skill in `.kiro/skills/` wins, so an old copy there hides the real one | Tested, 3.14.0, on macOS. The first version is documented |
-| Kiro IDE, current | `.agents/skills/`, and also `.kiro/skills/`. It needs no copy. With both, its panel "Agent Steering & Skills" lists the skill two times | Tested, 1.7.76, on macOS. The documentation names `.agents/skills/` only for the CLI, so for the IDE this test is the only source |
+| Kiro IDE, current | `.agents/skills/`, and also `.kiro/skills/`. It needs no copy. With both, its panel "Agent Steering & Skills" lists the skill two times | Tested, 1.7.76, on macOS. The documentation names `.agents/skills/` only for the CLI, so for the IDE the sources are this test and the code of that version |
 | Kiro CLI before 3.7.1, and an older Kiro IDE that does not list the skills of `.agents/skills/` | `.kiro/skills/<name>/`: a copy | Documented |
 
 ## Why an import and copies
