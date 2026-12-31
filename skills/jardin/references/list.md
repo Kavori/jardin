@@ -132,7 +132,7 @@ In a repository with more than one product, items 3, 4, 5 and 12 apply to each p
 - **Form:** `AGENTS.md` at the root holds all the text, in fewer than 200 lines. It holds the commands of items 1 and 5 to 7 with the form for a single file, what an agent does not modify, the layers, the areas of item 19, the lines of item 18, and the skills of item 25. With Crisol installed, it says that every change goes through Crisol, from the smallest to the biggest, and that an agent can start a run itself for work that it is given. The report also proposes one rule for the work: a change updates the documents that it makes false. With Claude Code in use, `CLAUDE.md` at the root is the one line `@AGENTS.md`, as a real file and not a link. No other instruction file holds content.
 - **Level:** Required.
 - **Proof:** It has fewer than 200 lines and holds each part named here, and the rule on documents only when the maintainer accepted it. Each path in it exists, and each command in it is proven.
-- **Source:** https://code.claude.com/docs/en/memory, read 2026-12-30: under 200 lines per file, `CLAUDE.md` imports `AGENTS.md` with `@AGENTS.md`, and the import is the form for a repository that somebody clones on Windows. The places per product have their sources in `../../jardin-products/`.
+- **Source:** https://code.claude.com/docs/en/memory, read 2026-12-30: under 200 lines per file, `CLAUDE.md` imports `AGENTS.md` with `@AGENTS.md`, and the import is the form for a repository that somebody clones on Windows. The places per product have their sources in `../../jardin-products/`. The sentence on Crisol is judgement.
 - **Skill:** `../../jardin-instructions/SKILL.md`
 
 ### 15. The run skill
