@@ -62,7 +62,7 @@ These rules go into the file when a person or an agent reviews changes here.
 
 ## The file
 
-Write `docs/standards/comments.md` with the 8 lines and their numbers, the source of each line, and these two lines, adapted as `../jardin-conventions/SKILL.md` says:
+Write `docs/standards/comments.md` with the 8 lines and their numbers, and these two lines, adapted as `../jardin-conventions/SKILL.md` says:
 
 ```markdown
 Test: delete the comment and read the code again. The comment fails if the reader loses nothing, or if it states what the history or the issue tracker holds. A TODO that line 5 permits passes.

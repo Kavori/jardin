@@ -21,7 +21,8 @@ The first part holds the rules for the files of a repository. The second part ho
 7. Write no duration, no version and no count that goes stale, unless a reader needs it for a decision.
 8. Write no secret, no path of one machine and no fact that holds only for one person.
 9. Take an example from the repository, and choose it with care. An agent copies it.
-10. Do not name Jardin or one of its skills, except in `docs/preparation.md` and as the source of a rule. The repository works without them.
+10. Do not name Jardin or one of its skills, except in `docs/preparation.md`. The repository works without them.
+11. Write no line that names the source of a rule or a fact, such as "Source: observed in 12 tables". The report holds each source: the counts in the code with their date, a document, or the person who decided. A licence notice is not such a line, and it stays.
 
 ### An instruction file or a layer document
 
@@ -38,7 +39,7 @@ It is a reference, and every session can load it. It has fewer than 200 lines, a
 
 ### A document in `docs/`
 
-A standard, a map and a design source are references. Each one names its source: the counts in the code with their date, a document, or the person who decided. `AGENTS.md` names each document with the moment at which an agent reads it.
+A standard, a map and `docs/design/DESIGN.md` are references. They hold the rule or the fact, and rule 11 of "Each file" says where its source goes. The "source of truth" in `DESIGN.md` stays, because it tells an agent which design applies. `AGENTS.md` names each document with the moment at which an agent reads it.
 
 ## Technical writing
 

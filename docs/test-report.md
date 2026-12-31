@@ -7,7 +7,7 @@ This page has one section for each round of tests. Every session ran in a throwa
 | [Kiro, for 1.2.0](#jardin-120-kiro) | 1.1.0, and 1.2.0 for one check in the CLI | Kiro CLI 3.14.0 and Kiro IDE 1.7.76 | macOS |
 | [The first round](#jardin-100) | 1.0.0 | Claude Code 2.1.358 and the terminal program of Grok Build 1.0.112 | Linux |
 
-The texts of 1.2.0 had [one check](#the-check-of-the-120-texts), in Kiro CLI, and no complete preparation. [The changelog](../CHANGELOG.md) lists what each version changed.
+The texts of 1.2.0 had [one check](#the-check-of-the-120-texts), in Kiro CLI, and no complete preparation. The texts of 1.3.0 had no session. [The changelog](../CHANGELOG.md) lists what each version changed.
 
 ## Jardin 1.2.0: Kiro
 

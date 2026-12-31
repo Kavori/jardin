@@ -38,12 +38,14 @@ Each folder has its own `AGENTS.md`. Read it before you edit there.
 - `src/web/api-types.ts` is generated. Change the route, and run `npm run types:generate`.
 - A file in `migrations/` that is on `main`. Write a new one.
 
-## Areas that need a person
+## Areas and who to ask
 
-| Area | Where | Ask | Without them, do not |
-|---|---|---|---|
-| Deployment | `deploy/`, `.github/workflows/release.yml` | Marta | Change a file there |
-| Personal data | `src/core/members/`, the table `members` | Iker | Add a field, or write one to a log |
+These people have the most context. Ask them when the code does not answer a question.
+
+| Area | Where | Ask |
+|---|---|---|
+| Deployment | `deploy/`, `.github/workflows/release.yml` | Marta |
+| Personal data | `src/core/members/`, the table `members` | Iker |
 
 ## Rules
 
@@ -61,7 +63,7 @@ A change updates the documents that it makes false: this file, the documents of 
 
 Before you change a page:
 
-1. Open `docs/design/DESIGN.md`. It names the source of the design.
+1. Open `docs/design/DESIGN.md`. It names the design that applies.
 2. Open the image of that page in `docs/design/screens/`.
 3. Take colours and sizes from `src/web/tokens.css`, and write no value by hand.
 4. Use a component of `src/web/components/` before you make one.
@@ -75,6 +77,14 @@ Before you change a page:
 Edit a skill only in `.agents/skills/<name>/`, and never in its copy. Renew the copy in the same commit: `rm -rf .claude/skills/<name> && cp -R .agents/skills/<name> .claude/skills/<name>`. Before you commit, `diff -r .agents/skills/<name> .claude/skills/<name>` must print nothing. `npm run lint` makes the same comparison for all skills.
 
 The map of the product, with its terms, is `docs/map.md`.
+```
+
+`tablon` has no Crisol, so the file has no part "Method". In a repository with Crisol, this part comes after the areas:
+
+```markdown
+## Method
+
+Every change goes through Crisol, from the smallest to the biggest. For work that you are given, start a Crisol run yourself: read `.agents/skills/crisol/SKILL.md`, and follow it. The owner approves the specification page.
 ```
 
 ## `src/store/AGENTS.md`

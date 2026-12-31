@@ -5,8 +5,6 @@ This is a file of `tablon`, an invented notice board. Take its form, and none of
 ```markdown
 # SQL tables and migrations
 
-Source: observed in the 12 tables of `migrations/` on 2026-12-29: lines 1 (12 of 12), 2 (11 of 12), 3 (9 of 9 references, few cases), 5 (21 of 22 columns) and 7 (14 of 15 constraints). Recommended by Jardin 1.2.0, and accepted by Marta on the same day: lines 4, 6 and 8 to 12. Reason for 10 and 11: the last three releases ran next to the old one for some minutes, and the table `notices` has 4 million rows. Reason for 4, 6, 8, 9 and 12: no migration shows a choice, and two people review each other, so one written form saves a discussion.
-
 1. Names are lowercase letters, digits and underscores, with no quotes, no reserved word and no type prefix. Table names are plural: `notices`, `notice_tags`. A referencing column is `<singular>_id`.
 2. Every table has the key `id bigint generated always as identity`. A natural key that the domain makes unique also has a UNIQUE constraint.
 3. Every reference is a foreign key with an action on delete, and with an index that starts with its columns.
@@ -34,9 +32,17 @@ Weight: a breach of lines 2, 3, 5, 8, 10, 11 or 12 blocks, and so does a migrati
 `sessions` has a `uuid` key and one `timestamp` column. Do not copy it.
 ```
 
-What makes it useful:
+## Its source, in the report
+
+The file names no source. The report gave it to the maintainer, who confirmed the observed lines and accepted the others:
+
+```markdown
+Observed in the 12 tables of `migrations/` on 2026-12-29: lines 1 (12 of 12), 2 (11 of 12), 3 (9 of 9 references, few cases), 5 (21 of 22 columns) and 7 (14 of 15 constraints). Recommended by Jardin 1.3.0, for your decision: lines 4, 6 and 8 to 12. Reason for 10 and 11: the last three releases ran next to the old one for some minutes, and the table `notices` has 4 million rows. Reason for 4, 6, 8, 9 and 12: no migration shows a choice, and two people review each other, so one written form saves a discussion.
+```
+
+## What makes it useful
 
 - Each line keeps every clause of the standard, so a review can cite it.
 - Each line can be true or false for one migration.
-- The source says which lines the code shows, and which ones a person accepted.
+- The report says which lines the code shows, and which ones wait for a decision. The file holds only the rule.
 - The old table that breaks the rule is named, because an agent copies the nearest example.

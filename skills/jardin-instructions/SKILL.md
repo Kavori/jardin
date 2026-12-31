@@ -1,6 +1,6 @@
 ---
 name: jardin-instructions
-description: "Write or shorten AGENTS.md, the document of each layer, the list of areas with their person, and the map of the product. Use it when the instruction file is absent, long or false, or when only one agent product reads it."
+description: "Write or shorten AGENTS.md, the document of each layer, the list of areas and who to ask, and the map of the product. Use it when the instruction file is absent, long or false, or when only one agent product reads it."
 ---
 
 # What an agent reads first
@@ -41,7 +41,8 @@ It has fewer than 200 lines, and these parts, in this order:
 | Commands | The setup, the start, the health check, lint, types, the suite and one single test. Lint, types and test also in the form for one file. For the detail, the name of the run skill |
 | Layers | One line for each: the folder, what it holds, what it must not import, and its document |
 | Do not modify | Generated files, released migrations, copied code, files of another team. For each one, what to do instead |
-| Areas | Item 19 |
+| Areas and who to ask | Item 19 |
+| Method | With Crisol installed: every change goes through Crisol, from the smallest to the biggest, and an agent can start a run itself for work that it is given. Take the text from item 26 of `../jardin-skills/SKILL.md`. With another method: the path of its document |
 | Rules | One line for each file in `docs/standards/`, with the moment at which an agent reads it |
 | Design | The five lines of `../jardin-design/SKILL.md`, with a user interface |
 | Costly parts | The text of `../jardin-skills/SKILL.md`, when `interrogate` is installed |
@@ -56,6 +57,7 @@ A part whose file does not exist gets no line. When a person called you alone, t
 5. No duration, no version of a tool and no count that goes stale, unless a reader needs it for a decision.
 6. With Claude Code in use, `CLAUDE.md` at the root is the one line `@AGENTS.md`. It holds nothing else, because Grok Build reads it too. It is a real file, and not a link. Keep it also when Claude Code can read `AGENTS.md` by itself: that read stops when a person adds a `CLAUDE.local.md`. `../jardin-products/references/places.md` has the reasons and the source.
 7. No other instruction file holds content. Remove one, or replace it with a pointer, only with consent.
+8. With Crisol installed, the part "Method" names no smallest size for a run, and it does not tell an agent to wait for a request that names Crisol. The approval of the specification page is a separate gate of Crisol. Never write that an agent can approve it.
 
 ## Item 17: the layer documents
 
@@ -72,11 +74,12 @@ This item applies when the code has layers or parts with rules of their own. A f
 Some work goes wrong although the code looks right, because a fact is outside the repository: a contract, a law, a customer, a production system.
 
 1. Find candidates: deployment and infrastructure, payments, personal data, sign-in and permissions, e-mail to customers, contracts with partners, and files that one person alone changes in the history.
-2. Propose each candidate at the report, with the reason. The maintainer says which ones are true, and who is responsible.
-3. Write one line for each: the area, its folders, the person, and what an agent does not modify without them. Write the name as the maintainer gave it, and no private address.
-4. When no area exists, write that sentence, after the maintainer confirmed it.
+2. Propose each candidate at the report, with the reason. The maintainer says which ones are true, and who has the most context on each.
+3. Under the heading "Areas and who to ask", write one line for each: the area, its folders, and the person. An agent, or the person who runs a change, can then ask them. Write the name as the maintainer gave it, and no private address.
+4. The list blocks no change. Do not write that an agent leaves an area alone, or that it waits for the person. What nobody changes by hand goes under "Do not modify", and so does a rule of the team that forbids a change. Such a rule keeps its words.
+5. When no area exists, write that sentence, after the maintainer confirmed it.
 
-Never take the responsible person from the history alone. The person with the most commits can be a former colleague.
+Never take the person from the history alone. The person with the most commits can be a former colleague.
 
 ## Item 20: the map of the product
 

@@ -50,7 +50,7 @@ The result is per point, and not per topic. One table can follow a rule on names
 | What you found | What you write or propose |
 |---|---|
 | A written rule, or a tool that enforces one | It stays. Recommend only for the points that it does not cover |
-| One pattern: all or nearly all cases have it, also when the cases are few | The observed rule, with its counts, and with the words "few cases" under ten. The maintainer confirms it |
+| One pattern: all or nearly all cases have it, also when the cases are few | The observed rule. The report gives its counts, with the words "few cases" under ten. The maintainer confirms it |
 | Two or more patterns, also with an even split | Each one with its count and a place. Recommend one of the forms that exist for new code, and not a new one. The maintainer decides |
 | No case | The recommendation of the standard that fits this repository, with a reason that names this repository. Take a rule from outside the standard when the stack, the size or the product calls for one |
 
@@ -71,7 +71,7 @@ The result is per point, and not per topic. One table can follow a rule on names
 
 `references/observed-rule.md` is a completed one. Each file has these parts:
 
-1. A title, and one line that names the source: the counts with their date, or the recommendation with its reason, for each group of lines.
+1. A title, and no line that names the source. The report gives the source for each group of lines: the counts with their date, or the recommendation with its reason.
 2. The numbered lines, with the numbers of the standard. A point that does not apply keeps its number and says "Not applicable", with the reason. A review can then cite a line, and the number stays the same. Keep each clause of a line, or say why it does not apply. A clause that goes away with no word is lost for the review, also when the weight line still says that the line blocks.
 3. The test line and the weight line. The weight line keeps each blocking clause of the standard. When a line does not apply, the weight line says so. When the repository took another choice for a line, read the weight again, and state it.
 4. The decisions of the repository, each in one line.
@@ -84,7 +84,7 @@ A rule that a linter or a type checker of the repository already enforces needs 
 ## Proof
 
 1. Each topic that the repository has, comments and titles included, has its file. When a person called the skill of one standard, only that topic counts.
-2. Each file states its source. Run each count again with a new command, and compare the numbers.
+2. The report gives the source of each rule, and no file that you wrote names one. Run each count again with a new command, and compare the numbers with the report.
 3. Each path and each command in the files exists.
 4. For each rule, take one existing file that follows it, and one point that it would refuse. When you find neither, the rule is not clear enough.
 5. `git diff --stat` shows no changed code, and the throwaway script is gone.

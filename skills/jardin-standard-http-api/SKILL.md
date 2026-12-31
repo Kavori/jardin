@@ -62,7 +62,7 @@ Propose an answer for each one that applies, and record the decision in the file
 
 ## The file
 
-Write `docs/standards/http-api.md` with the 12 lines and their numbers, the source of each line, and these two lines, adapted as `../jardin-conventions/SKILL.md` says:
+Write `docs/standards/http-api.md` with the 12 lines and their numbers, and these two lines, adapted as `../jardin-conventions/SKILL.md` says:
 
 ```markdown
 Test: for each route that the change adds or modifies, read only its method and path. A reader who knows HTTP predicts what it does, whether a retry is safe, and what a client receives on failure. The route fails if a prediction is wrong.

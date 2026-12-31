@@ -1,4 +1,4 @@
-# Jardin 1.2.0: the specification
+# Jardin 1.3.0: the specification
 
 Jardin is a set of skills that prepares a repository for agents. After it, any agent and any person with no context can do the work in the repository and verify it. They have the commands, the tests, the tools, the rules and the skills that the work requires. They do not debug the environment, and they do not invent a rule.
 
@@ -16,7 +16,7 @@ Some statements in this document rest on "the review". That is a review of agent
 
 Preparation is separate work, apart from the work on the product. It happens before the first work of an agent in a repository, and again when the way to build or to start the product changes.
 
-Jardin covers the part of a repository that the code can explain. The rest stays with people: infrastructure, deployment, money, and business rules that only a team knows. Jardin does not explain that part. It names each such area, with the person who is responsible for it.
+Jardin covers the part of a repository that the code can explain. The rest stays with people: infrastructure, deployment, money, and business rules that only a team knows. Jardin does not explain that part. It names each such area, with the person who has the most context on it.
 
 Jardin supports four agent products: Claude Code, Grok Build, Google Antigravity and Kiro. Its recommended forms use the open formats `AGENTS.md` and Agent Skills, which other products also read.
 
@@ -50,7 +50,7 @@ Jardin supports four agent products: Claude Code, Grok Build, Google Antigravity
 
 ## The list
 
-The list states everything that Jardin checks and provides. Each item has a recommended form, a level and a proof. The agent checks each item, and the report has one line for each. The skills of the set state the source of each form. The forms of items 13, 18, 20 and 24, and the limit of item 17, rest on judgement and not on a source.
+The list states everything that Jardin checks and provides. Each item has a recommended form, a level and a proof. The agent checks each item, and the report has one line for each. The skills of the set state the source of each form. The forms of items 13, 18, 20 and 24, and the limit of item 17, rest on judgement and not on a source. So do three parts of a form: the place of the source in item 16, the person to ask in item 19, and the sentence on Crisol in items 14 and 26.
 
 | Level | Meaning |
 |---|---|
@@ -86,12 +86,12 @@ Eighteen items are required, and eight are recommended.
 
 | # | Item, in its recommended form | Level | Proof |
 |---|---|---|---|
-| 14 | **The instruction file.** `AGENTS.md` at the root holds all the text, in fewer than 200 lines. It holds the commands of items 1 and 5 to 7 with the form for a single file, what an agent does not modify, the layers, the areas of item 19, the lines of item 18, and the skills of item 25. The report also proposes one rule for the work: a change updates the documents that it makes false. With Claude Code in use, `CLAUDE.md` at the root is the one line `@AGENTS.md`, as a real file and not a link. No other instruction file holds content | Required | It has fewer than 200 lines and holds each part named here, and the rule on documents only when the maintainer accepted it. Each path in it exists, and each command in it is proven |
+| 14 | **The instruction file.** `AGENTS.md` at the root holds all the text, in fewer than 200 lines. It holds the commands of items 1 and 5 to 7 with the form for a single file, what an agent does not modify, the layers, the areas of item 19, the lines of item 18, and the skills of item 25. With Crisol installed, it says that every change goes through Crisol, from the smallest to the biggest, and that an agent can start a run itself for work that it is given. The report also proposes one rule for the work: a change updates the documents that it makes false. With Claude Code in use, `CLAUDE.md` at the root is the one line `@AGENTS.md`, as a real file and not a link. No other instruction file holds content | Required | It has fewer than 200 lines and holds each part named here, and the rule on documents only when the maintainer accepted it. Each path in it exists, and each command in it is proven |
 | 15 | **The run skill.** `.agents/skills/run-<name>/SKILL.md`, in fewer than 150 lines, with these parts: setup, start, check, test, operate, evidence, cleanup, and the known pitfalls | Required | Its name has the form `run-<name>`, and it has fewer than 150 lines. The agent executes it from a fresh worktree, line by line as written |
-| 16 | **One written rule per topic.** `docs/standards/<topic>.md`, for each topic that the repository has | Required | Each topic that the repository has, comments and titles included, has its file. Each file states its source: the counts in the code, or the recommendation with its reason |
+| 16 | **One written rule per topic.** `docs/standards/<topic>.md`, for each topic that the repository has. The file holds the rule, and no line on its source. The report states the source: the counts in the code, or the recommendation with its reason | Required | Each topic that the repository has, comments and titles included, has its file |
 | 17 | **A layer document next to the code.** `<layer>/AGENTS.md` in fewer than 60 lines, and with Claude Code in use `<layer>/CLAUDE.md` with the one line `@AGENTS.md`. Antigravity reads no file in a subfolder, so it gets one rule file in `.agents/rules/` that points to the document | Required, with layers | Each layer that `AGENTS.md` names has its document, and each path in it exists |
 | 18 | **The design source.** `docs/design/DESIGN.md` names the source of truth, the token file, the component library and an index of the screens. One reference image for each main screen, in `docs/design/screens/`. With no design, the running product is the design, and the agent captures each main screen one time. Five lines in `AGENTS.md` tell an agent to open them before work on the interface | Required, with a user interface | `AGENTS.md` names the design source. Each path and each link resolves, and each listed screen has its image |
-| 19 | **The areas that require context beyond the code.** A list in `AGENTS.md`: each area with the person who is responsible, and with what an agent does not modify | Required | The list is in `AGENTS.md`, each area names its person, and the maintainer confirmed it |
+| 19 | **The areas that require context beyond the code.** A list in `AGENTS.md`, under the heading "Areas and who to ask": each area with its place and the person who has the most context on it. An agent, or the person who runs a change, can ask that person. The list blocks no change | Required | The list is in `AGENTS.md`, each area names its person, and the maintainer confirmed it |
 | 20 | **A map of the product.** A table of the features with the route or screen, the folder and the test file of each. A glossary of 10 to 30 terms. Three to six paths that show how a change of each kind is done well | Recommended | Each path exists |
 
 ### D. The agent products
@@ -108,11 +108,11 @@ Eighteen items are required, and eight are recommended.
 
 | # | Item, in its recommended form | Level | Proof |
 |---|---|---|---|
-| 26 | **A method for the work.** Jardin recommends Crisol. With Crisol: its files, installed as its instructions describe, and its two ignore rules | Recommended. With Crisol, required: its files and its two ignore rules | With Crisol: the check of its installation instructions passes, and the two ignore rules are in `.gitignore` and in `.git/info/exclude` |
+| 26 | **A method for the work.** Jardin recommends Crisol. With Crisol: its files, installed as its instructions describe, its two ignore rules, and the sentence on Crisol of item 14 in `AGENTS.md` | Recommended. With Crisol, required: its files, its two ignore rules and that sentence | With Crisol: the check of its installation instructions passes, the two ignore rules are in `.gitignore` and in `.git/info/exclude`, and `AGENTS.md` holds that sentence |
 
 Without Crisol, nothing is missing. Items 1 to 25 serve any way of work.
 
-The list contains the repository checklist of Crisol 1.0.0. A repository with Crisol in which every required item passes also passes that checklist.
+The list contains the repository checklist of Crisol 1.0.0, with one difference. Item 19 names the person who has the most context on an area, and item 7 of that checklist asks for the person who is responsible for it. A repository with Crisol in which every required item passes also passes the other items of that checklist.
 
 In a repository with more than one product, the maintainer chooses at the report which products get a run skill. Items 3 to 5 and 12 then apply to each of them.
 
@@ -165,7 +165,7 @@ Some rules of a repository are in no document. The code follows them, and a new 
 | Case | What Jardin does |
 |---|---|
 | The repository has a written rule, or a tool that enforces one | The rule stays. For the points that the rule does not cover, the agent recommends what fits the repository best |
-| The code follows one pattern, and nothing is written | The agent writes the observed rule with its counts. The maintainer confirms it |
+| The code follows one pattern, and nothing is written | The agent reports the observed rule with its counts, and the maintainer confirms it. The agent then writes the rule |
 | The code follows more than one pattern | The agent reports each with its count, and it recommends one. The maintainer decides which one applies to new code. Old code changes only when a change touches it |
 | The code shows no pattern, or the repository is new | The agent recommends the rule that fits the repository best, with its reason. It chooses from the recommendations of the default standard. It takes another rule where the stack, the size or the product of the repository calls for one. The maintainer approves it or adjusts it |
 | The repository does not have the topic | No rule is needed |
@@ -266,7 +266,7 @@ Jardin is a set of small skills with one entry, in the manner of pstack. Each sk
 2. The entry skill names each other skill with the moment at which the agent reads it. It reads a skill by its path, so that the set works in every agent product.
 3. The entry skill has fewer than 150 lines, and each other skill has fewer than 200. A table that only one moment requires is a reference file of its skill.
 4. An agent can start the entry skill when the person asks for it. It does not start a preparation on its own initiative, and the entry skill states this rule in its text. `jardin-check` changes nothing, and an agent can call it at any time.
-5. Each default standard is one skill. Its source is the default standard of Crisol 1.0.0 for that topic. It holds the recommendations, the signals of an existing rule, and the decisions that only a repository can make. The file that it writes for a repository keeps the numbered lines, the test line and the weight line. Any review can use them, and the review of Crisol reads them. It names no command and no file of Crisol.
+5. Each default standard is one skill. Its source is the default standard of Crisol 1.0.0 for that topic. It holds the recommendations, the signals of an existing rule, and the decisions that only a repository can make. The file that it writes for a repository keeps the numbered lines, the test line and the weight line, and it names no source. Any review can use them, and the review of Crisol reads them. It names no command and no file of Crisol.
 6. A skill of the set is text. The set ships no program. When the agent counts patterns, it writes a throwaway script and removes it.
 7. `jardin-skills` proposes only from a table that it holds. The table maps a trait of a repository to a skill that serves it. A skill is not in the table in three cases: it starts a lifecycle of its own, it commits or merges, or it contradicts a standard of the repository.
 
@@ -290,7 +290,7 @@ Jardin is a set of small skills with one entry, in the manner of pstack. Each sk
 
 1. pstack has no rule for SQL tables, for an HTTP API or for names, no order of preference for tests, and no method for mutation testing. Jardin writes these parts new.
 2. Jardin uses the rules of `technical-writing` and `unslop` for its own texts. It also names the two skills at the report where the repository has public or many long documents, because the work on the product needs them there.
-3. One more principle of pstack turns a repeated instruction into a lint rule. It belongs to the guards, which are not in 1.2.0.
+3. One more principle of pstack turns a repeated instruction into a lint rule. It belongs to the guards, which are not in 1.3.0.
 
 ## The steps
 
@@ -319,7 +319,7 @@ Jardin has two planned stops: the report and the hand over. With two iterations,
 ### Report
 
 1. The report is one page. Each item of the list has one line: passes, in part, missing, declined, or not applicable. Each line in part or missing has its proposal.
-2. For each topic, the report states the rule that the agent found, with the counts behind it, or the rule that it recommends, with its reason.
+2. For each topic, the report states the rule that the agent found, with the counts behind it, or the rule that it recommends, with its reason. Only the report holds this source. No file that Jardin writes into the repository has a line for it.
 3. The report lists every change that Jardin intends: each new file, each edit, each file that moves or goes away, each tool.
 4. The report lists what only a person can do, each with its command or its place. The maintainer does these steps during this stop. A step that requires an installed tool comes at the hand over.
 5. The agent changes nothing before the maintainer has answered the report.
@@ -362,7 +362,7 @@ Jardin has two planned stops: the report and the hand over. With two iterations,
 |---|---|
 | A secret, a test account, access to an outside service | An agent does not hold or create them |
 | A sign-in, or the trust of a folder in an agent product | The product asks a person |
-| The areas that require context beyond the code, and who is responsible | The code does not show what a team decided in a meeting |
+| The areas that require context beyond the code, and who has the most context on each | The code does not show what a team decided in a meeting |
 | Which of two patterns applies to new code | It is a decision about the product |
 | The consent to a proposal of the report | It changes the repository or the machine |
 | A paid licence for a tool | It costs money |
@@ -395,7 +395,7 @@ The set is complete when four things are shown. [The test report](../test-report
 3. With Crisol, a first run passed its check of the environment in each.
 4. Each skill of the set was called alone one time. The entry skill is the exception, because it calls the others.
 
-## Not in 1.2.0
+## Not in 1.3.0
 
 | Matter | Why not |
 |---|---|
@@ -413,6 +413,9 @@ These choices rest on judgement.
 | Copies of skills for Claude Code, and no links | A link also worked in one test on Linux. A clone on Windows gets a text file in its place, and most products do not document links |
 | The record of a preparation is committed | `docs/preparation.md` holds the state of each item and the declined forms, so that a later check does not propose them again |
 | A change updates the documents that it makes false | It is a proposal at the report, and the maintainer can decline it |
+| An area names a person to ask, and blocks no change | An agent can work there, and it knows whom to ask. What nobody changes by hand is in the separate part "Do not modify" |
+| The source of a rule is in the report, and not in the file | The maintainer needs the source to decide. An agent needs only the rule |
+| With Crisol, every change goes through it | An agent can start a run itself for work that it is given. The approval of the specification page is a separate gate, and it stays with the owner |
 | `AGENTS.md` names only skills that the repository holds | An agent cannot start a skill that only a person has |
 | The probe writes nothing to a database that it did not create | This includes a write through a setup or a test. An item that needs such a write stays "in part" |
 | A check that cannot accept a single file is permitted | The instruction file says why |

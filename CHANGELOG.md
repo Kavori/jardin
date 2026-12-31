@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.0
+
+This version changes texts of the set. No new preparation session ran for 1.3.0, and no other session tested these changes. They rest on judgement and on the check of the set.
+
+- **Areas and who to ask.** Item 19 names the person who has the most context on each area, so that an agent or the person who runs a change can ask them. The list blocks no change. The column "Without them, do not" is gone from the example. The separate part "Do not modify" stays.
+- **Crisol in `AGENTS.md`.** With Crisol installed, `AGENTS.md` says that every change goes through Crisol, from the smallest to the biggest, and that an agent can start a run itself for work that it is given. The owner still approves the specification page. The skill of Crisol 1.2.0, and of each earlier version, has another rule for the start of a run, so `jardin-skills` asks for a later version.
+- **Sources.** A file that Jardin writes into a repository no longer names the source of a rule. The report gives it: the counts in the code, or the recommendation with its reason. The list and the reference pages of Jardin keep their sources.
+- **Repositories that an earlier version prepared.** `jardin-check` reports a `Source:` line in `docs/standards/`, and a list of areas that blocks a change, as findings. Items 16 and 19 still pass. With Crisol installed, items 14 and 26 are open until `AGENTS.md` holds the new sentence.
+- **Checklist of Crisol.** The specification now names the one difference from the repository checklist of Crisol 1.0.0. That checklist asks for the person who is responsible for an area.
+
 ## 1.2.0
 
 Support for the current Kiro. Sessions with Kiro CLI 3.14.0 and Kiro IDE 1.7.76 ran the texts of 1.1.0 on macOS, and these changes follow from them and from the documentation of Kiro, read on 2026-12-30. The texts of 1.2.0 then had one check, in Kiro CLI 3.14.0 from `~/.agents/skills/`: all 17 skills loaded, and `jardin-products` asked for no copy in `.kiro/skills/`. No complete preparation ran with them. [The test report](docs/test-report.md) has the results and the limits.

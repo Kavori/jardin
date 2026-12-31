@@ -129,10 +129,10 @@ In a repository with more than one product, items 3, 4, 5 and 12 apply to each p
 
 ### 14. The instruction file
 
-- **Form:** `AGENTS.md` at the root holds all the text, in fewer than 200 lines. It holds the commands of items 1 and 5 to 7 with the form for a single file, what an agent does not modify, the layers, the areas of item 19, the lines of item 18, and the skills of item 25. The report also proposes one rule for the work: a change updates the documents that it makes false. With Claude Code in use, `CLAUDE.md` at the root is the one line `@AGENTS.md`, as a real file and not a link. No other instruction file holds content.
+- **Form:** `AGENTS.md` at the root holds all the text, in fewer than 200 lines. It holds the commands of items 1 and 5 to 7 with the form for a single file, what an agent does not modify, the layers, the areas of item 19, the lines of item 18, and the skills of item 25. With Crisol installed, it says that every change goes through Crisol, from the smallest to the biggest, and that an agent can start a run itself for work that it is given. The report also proposes one rule for the work: a change updates the documents that it makes false. With Claude Code in use, `CLAUDE.md` at the root is the one line `@AGENTS.md`, as a real file and not a link. No other instruction file holds content.
 - **Level:** Required.
 - **Proof:** It has fewer than 200 lines and holds each part named here, and the rule on documents only when the maintainer accepted it. Each path in it exists, and each command in it is proven.
-- **Source:** https://code.claude.com/docs/en/memory, read 2026-12-30: under 200 lines per file, `CLAUDE.md` imports `AGENTS.md` with `@AGENTS.md`, and the import is the form for a repository that somebody clones on Windows. The places per product have their sources in `../../jardin-products/`.
+- **Source:** https://code.claude.com/docs/en/memory, read 2026-12-30: under 200 lines per file, `CLAUDE.md` imports `AGENTS.md` with `@AGENTS.md`, and the import is the form for a repository that somebody clones on Windows. The places per product have their sources in `../../jardin-products/`. The sentence on Crisol is judgement.
 - **Skill:** `../../jardin-instructions/SKILL.md`
 
 ### 15. The run skill
@@ -145,10 +145,10 @@ In a repository with more than one product, items 3, 4, 5 and 12 apply to each p
 
 ### 16. One written rule per topic
 
-- **Form:** `docs/standards/<topic>.md`, for each topic that the repository has.
+- **Form:** `docs/standards/<topic>.md`, for each topic that the repository has. The file holds the rule, and no line on its source. The report states the source: the counts in the code, or the recommendation with its reason.
 - **Level:** Required.
-- **Proof:** Each topic that the repository has, comments and titles included, has its file. Each file states its source: the counts in the code, or the recommendation with its reason.
-- **Source:** Measurement: the review of the agent runs that came before Jardin: the two repositories with written rules for table names had no finding on tables. Repositories with a partial rule for their API had the most findings on it.
+- **Proof:** Each topic that the repository has, comments and titles included, has its file.
+- **Source:** Measurement: the review of the agent runs that came before Jardin: the two repositories with written rules for table names had no finding on tables. Repositories with a partial rule for their API had the most findings on it. That the file holds no source is judgement.
 - **Skill:** `../../jardin-conventions/SKILL.md`
 
 ### 17. A layer document next to the code
@@ -169,10 +169,10 @@ In a repository with more than one product, items 3, 4, 5 and 12 apply to each p
 
 ### 19. The areas that require context beyond the code
 
-- **Form:** A list in `AGENTS.md`: each area with the person who is responsible, and with what an agent does not modify.
+- **Form:** A list in `AGENTS.md`, under the heading "Areas and who to ask": each area with its place and the person who has the most context on it. An agent, or the person who runs a change, can ask that person. The list blocks no change.
 - **Level:** Required.
 - **Proof:** The list is in `AGENTS.md`, each area names its person, and the maintainer confirmed it.
-- **Source:** The repository checklist of Crisol 1.0.0, item 7.
+- **Source:** The repository checklist of Crisol 1.0.0, item 7, for the list of the areas. That it names a person to ask, and blocks no change, is judgement.
 - **Skill:** `../../jardin-instructions/SKILL.md`
 
 ### 20. A map of the product
@@ -229,8 +229,8 @@ In a repository with more than one product, items 3, 4, 5 and 12 apply to each p
 
 ### 26. A method for the work
 
-- **Form:** Jardin recommends Crisol. With Crisol: its files, installed as its instructions describe, and its two ignore rules.
-- **Level:** Recommended. With Crisol, required: its files and its two ignore rules.
-- **Proof:** With Crisol: the check of its installation instructions passes, and the two ignore rules are in `.gitignore` and in `.git/info/exclude`.
-- **Source:** The installation instructions of Crisol 1.0.0. The recommendation is judgement, and the same organization publishes Jardin and Crisol.
+- **Form:** Jardin recommends Crisol. With Crisol: its files, installed as its instructions describe, its two ignore rules, and the sentence on Crisol of item 14 in `AGENTS.md`.
+- **Level:** Recommended. With Crisol, required: its files, its two ignore rules and that sentence.
+- **Proof:** With Crisol: the check of its installation instructions passes, the two ignore rules are in `.gitignore` and in `.git/info/exclude`, and `AGENTS.md` holds that sentence.
+- **Source:** The installation instructions of Crisol 1.0.0. The recommendation and the sentence for `AGENTS.md` are judgement, and the same organization publishes Jardin and Crisol.
 - **Skill:** `../../jardin-skills/SKILL.md`
