@@ -75,7 +75,7 @@ Propose an answer for each one that applies, and record the decision in the file
 
 ## The file
 
-Write `docs/standards/layering.md` with the 12 lines and their numbers, the source of each line, the list of folders per layer, the list of permitted libraries, and these two lines, adapted as `../jardin-conventions/SKILL.md` says:
+Write `docs/standards/layering.md` with the 12 lines and their numbers, the list of folders per layer, the list of permitted libraries, and these two lines, adapted as `../jardin-conventions/SKILL.md` says:
 
 ```markdown
 Test: list the imports of each core file that the change adds or edits. Each import must resolve to the core, the standard library, or the allow-list of the repository.

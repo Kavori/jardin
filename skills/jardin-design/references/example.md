@@ -5,7 +5,7 @@ This is `docs/design/DESIGN.md` of `tablon`, an invented notice board. Take its 
 ```markdown
 # Design of tablon
 
-**Source of truth:** the running product. There is no design file. Marta confirmed this on 2026-12-29.
+**Source of truth:** the running product. There is no design file.
 
 ## Tokens
 

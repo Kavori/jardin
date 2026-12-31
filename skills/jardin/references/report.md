@@ -6,12 +6,12 @@ The report is one page in the conversation. It holds everything that the maintai
 
 1. The state of the repository, with the number of required items that pass, and the words "Nothing is changed yet".
 2. One line per item of `list.md`, with all 26 numbers: the item, the state, what you found, and the proposal. Name the command and its result where a command showed the state.
-3. The rule for each topic that the repository has: the rule that the code follows, with its counts, or the rule that you recommend. The reason says why the rule fits this repository, and not only that it is well known.
+3. The rule for each topic that the repository has: the rule that the code follows, with its counts, or the rule that you recommend. The reason says why the rule fits this repository, and not only that it is well known. Only the report holds these counts and reasons as the source of a rule. No file of the repository gets a line for them.
 4. The plan for the tests. With no test that can fail, it is the full plan of `../../jardin-tests/references/plan.md`. Then one line on CI: whether it executes the same test command, and how many tests it ran. Add no CI job.
 5. Every change that you intend, as a list and not as a number: each new file, each edit, each file that moves or goes away, each tool with its scope.
 6. What only a person can do, each with its command or its place. They do these steps during this stop. A step that requires an installed tool comes at the hand over.
 7. The questions, each with a proposed answer. Always ask these:
-   - who is responsible for each area that requires context beyond the code;
+   - who has the most context on each area that requires context beyond the code, so that an agent can ask them;
    - whether `AGENTS.md` gets the rule "A change updates the documents that it makes false", with the names of the documents;
    - with more than one product in the repository, which products get a run skill;
    - whether the maintainer accepts each proposal.
@@ -36,7 +36,7 @@ For the design of the code (item 16), another form is not a fault. The pattern o
 - Place a secret, or create a test account or access to an outside service.
 - Sign in to an agent product, and trust the folder in it. Always list the trust step for Grok Build: without trust, it reads neither `AGENTS.md` nor the skills of the repository.
 - Approve the new servers of `.mcp.json` in Claude Code: after the merge, one time in the main checkout, and again in each separate clone. Without it, an interactive session with nobody in front of it waits at the question.
-- Name the areas that require context beyond the code, and who is responsible for each one.
+- Name the areas that require context beyond the code, and who has the most context on each one.
 - Decide which of two patterns applies to new code.
 - Buy a licence for a tool.
 - Read the diff, and merge.
@@ -46,7 +46,7 @@ For the design of the code (item 16), another form is not a fault. The pattern o
 The repository and its numbers are invented.
 
 ```markdown
-# Jardin 1.2.0: report for tablon
+# Jardin 1.3.0: report for tablon
 
 State now: not ready. 2 of the 17 required items that apply pass. Nothing is changed yet.
 
@@ -77,7 +77,7 @@ State now: not ready. 2 of the 17 required items that apply pass. Nothing is cha
 | 23 | Allow rules | missing | None | 6 commands, for Claude Code and Grok Build |
 | 24 | Setup on a new worktree | missing | No setting exists for these products | The first lines of `AGENTS.md` |
 | 25 | Further skills | missing | None | `how`, for questions on the code |
-| 26 | A method | missing | None | Crisol 1.0.0 |
+| 26 | A method | missing | None | Crisol, at its latest release |
 
 ## Rules
 
@@ -109,8 +109,9 @@ CI: the job `test` executes `npm test`, the same command as item 7. It ran 41 te
 | New | `.agents/skills/run-tablon/SKILL.md`, and its copy in `.claude/skills/run-tablon/` |
 | New | `.mcp.json`, `.claude/settings.json`, `.grok/config.toml` |
 | New, item 25 | The skill `how` in `.agents/skills/how/` with its licence, and its copy in `.claude/skills/how/`. `AGENTS.md` gives its path and the moment to read it |
-| New, item 26 | The files of Crisol 1.0.0 in `.agents/skills/`, `.claude/skills/` and `.claude/agents/`, as its instructions list them |
+| New, item 26 | The files of Crisol, at its latest release, in `.agents/skills/`, `.claude/skills/` and `.claude/agents/`, as its instructions list them |
 | Edit, item 26 | `.gitignore` and `.git/info/exclude`: the rule `.crisol/` |
+| New, item 26 | In `AGENTS.md`: every change goes through Crisol, from the smallest to the biggest, and an agent can start a run itself for work that it is given. You still approve each specification page |
 | Edit | `package.json`: the scripts `setup`, `services:check`, `signin:check`, `e2e`. `lint` also runs `diff -r .agents/skills .claude/skills` |
 | Edit | `src/config.ts`: the local defaults. `seed.ts`: two users. `test/db.ts`: a database per worktree. `test/login.test.ts` and `test/tags.test.ts`: three tests |
 | Edit | `README.md`: the six manual steps become one command. `.gitignore`: `.evidence/`, and `.claude/worktrees/` because Claude Code makes its worktrees there |
@@ -125,7 +126,7 @@ CI: the job `test` executes `npm test`, the same command as item 7. It ran 41 te
 
 ## Questions
 
-1. Who is responsible for deployment and for payments? Proposed: you, for both.
+1. Who has the most context on deployment and on payments? `AGENTS.md` names them as the people to ask. Proposed: you, for both.
 2. Do you want this rule in `AGENTS.md`: "A change updates the documents that it makes false"? The documents are `AGENTS.md`, the run skill, the layer documents, the standards and the map of the product. Proposed: yes. It keeps these files true between two checks.
 3. Do you accept each proposal? Answer "yes", or name the items that you adjust or decline.
 ```

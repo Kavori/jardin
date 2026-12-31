@@ -6,7 +6,7 @@ It is for a person who maintains a repository and lets coding agents work in it.
 
 Jardin is a set of 17 skills, and a skill is a text that an agent reads. You install the set for your user, and you start it in a repository. It serves any way of work. Its report recommends one method, [Crisol](https://github.com/Kavori/crisol), as a separate point, and you can decline it. The same organization publishes Jardin and Crisol.
 
-**Status:** version 1.2.0. All test sessions ran in throwaway repositories. Claude Code 2.1.358 and the terminal program of Grok Build 1.0.112 ran the texts of 1.0.0 on Linux. Kiro CLI 3.14.0 and Kiro IDE 1.7.76 ran the texts of 1.1.0 on macOS. The texts of 1.2.0 had one check, in Kiro CLI 3.14.0 on macOS, and no complete preparation. Not tested: Windows, Kiro on Linux, the other products on macOS, the desktop app of Grok Build, and Antigravity. The files for these last two follow their documentation. [The test report](docs/test-report.md) has the results and the limits.
+**Status:** version 1.3.0. It changes the texts on three points: the areas and who to ask, the start of a Crisol run, and the place of the sources. No preparation and no other session ran with the texts of 1.3.0. All test sessions ran in throwaway repositories. Claude Code 2.1.358 and the terminal program of Grok Build 1.0.112 ran the texts of 1.0.0 on Linux. Kiro CLI 3.14.0 and Kiro IDE 1.7.76 ran the texts of 1.1.0 on macOS. The texts of 1.2.0 had one check, in Kiro CLI 3.14.0 on macOS, and no complete preparation. Not tested: Windows, Kiro on Linux, the other products on macOS, the desktop app of Grok Build, and Antigravity. The files for these last two follow their documentation. [The test report](docs/test-report.md) has the results and the limits.
 
 ## What happens when you start it
 
@@ -73,7 +73,7 @@ Later, ask for `jardin-check`. It tells you whether the repository is still read
 | Path | Content |
 |---|---|
 | `skills/` | The set. Only this folder is installed |
-| `docs/manifesto/jardin-1.2.0.md` | The specification |
+| `docs/manifesto/jardin-1.3.0.md` | The specification |
 | `docs/test-report.md` | What was tested, and what was not |
 | `tests/` | The check of the set and the driver of the test sessions, with [a guide](tests/README.md) |
 | `CHANGELOG.md` | The changes of each version |

@@ -26,6 +26,8 @@ Execute the survey, and then the probe, as that file says. For the check, add th
 - With Claude Code in use, each `AGENTS.md` has a `CLAUDE.md` with the one line `@AGENTS.md` next to it.
 - For an agent file in another format, compare the text and the tool limits. With `kiro-cli` installed, run `kiro-cli agent validate --path <file>` for each `.json` file in `.kiro/agents/`.
 - For items 10, 19 and 20, use the proof that the list names. When only a person can confirm an item, write "confirmed on <date of the record>".
+- When the record counts `Source:` lines for item 16, check in its place that each topic has its file. Earlier versions of Jardin wrote such a line, and this version writes none.
+- Two forms of earlier versions are findings, and the item still passes: a `Source:` line in a file of `docs/standards/`, and a list of item 19 that says what an agent must not do without the person. The list now names whom to ask, and it blocks no change.
 
 ## Report
 

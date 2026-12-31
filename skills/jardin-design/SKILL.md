@@ -69,6 +69,6 @@ An image goes stale. The file says how to capture it again, with the command.
 ## Proof
 
 1. `AGENTS.md` names the design source.
-2. Each path in `DESIGN.md` exists. Open each link one time. A link that needs a sign-in is confirmed by the maintainer, and the file says so.
+2. Each path in `DESIGN.md` exists. Open each link one time. A link that needs a sign-in is confirmed by the maintainer, and the file says that the link needs a sign-in.
 3. Each screen of the index has its image, and you opened each one.
 4. `git ls-files docs/design/screens` lists the images.

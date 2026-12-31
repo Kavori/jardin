@@ -66,7 +66,7 @@ The action on delete is a decision for each relationship. Line 3 only requires t
 
 ## The file
 
-Write `docs/standards/sql-tables.md` with the 12 lines and their numbers, the source of each line, and these two lines, adapted as `../jardin-conventions/SKILL.md` says:
+Write `docs/standards/sql-tables.md` with the 12 lines and their numbers, and these two lines, adapted as `../jardin-conventions/SKILL.md` says:
 
 ```markdown
 Test: read the migration as if the previous release still runs and the largest table it touches holds ten million rows. It fails if a query of the previous release would error, or if a statement blocks writes while it scans or rewrites that table.

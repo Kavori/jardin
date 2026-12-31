@@ -1,4 +1,4 @@
-# Install Jardin 1.2.0
+# Install Jardin 1.3.0
 
 You install the set one time for your user, by hand. It then works in every repository on your machine. Do not copy it into a repository.
 
@@ -12,7 +12,7 @@ Clone the repository at the version that you want:
 
 ```sh
 git clone https://github.com/Kavori/jardin
-git -C jardin checkout v1.2.0
+git -C jardin checkout v1.3.0
 JARDIN="$PWD/jardin"
 ```
 

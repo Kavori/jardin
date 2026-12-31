@@ -36,7 +36,7 @@ The first line gives the state of the repository, by the order of the terms in `
 The repository and its numbers are invented.
 
 ```markdown
-# Jardin 1.2.0: hand over for tablon
+# Jardin 1.3.0: hand over for tablon
 
 State: ready. 17 of 17 required items that apply pass from a fresh worktree at `4be1c02`. Branch `jardin/prepare`, 14 commits, not pushed.
 
@@ -57,7 +57,7 @@ State: ready. 17 of 17 required items that apply pass from a fresh worktree at `
 | 13 | Place for evidence | passes | `git check-ignore .evidence/x`. `git ls-files .evidence` prints nothing | 0, 0 | 1 s |
 | 14 | Instruction file | passes | `wc -l AGENTS.md`: 142. `ls` of its 23 paths. Its 9 commands ran in items 1, 5, 6, 7 and 9 | 0, 0 | 1 s |
 | 15 | Run skill | passes | `run-tablon`, 96 lines, executed line by line | 0 | 95 s |
-| 16 | One rule per topic | passes | `grep -c '^Source:' docs/standards/*.md`: 5 files, 1 in each | 0 | 1 s |
+| 16 | One rule per topic | passes | `cd docs/standards && ls sql-tables.md http-api.md layering.md comments.md titles.md`: 5 files for 5 topics | 0 | 1 s |
 | 17 | Layer documents | passes | `wc -l api/AGENTS.md core/AGENTS.md web/AGENTS.md`: 31, 44, 38. `ls` of their 17 paths | 0, 0 | 1 s |
 | 18 | Design source | passes | `grep DESIGN.md AGENTS.md`. `ls` of its 11 paths, 4 images for 4 screens | 0, 0 | 1 s |
 | 19 | Areas beyond the code | passes | Confirmed by Ana | | |
@@ -99,7 +99,7 @@ Read the diff with `git diff main...jardin/prepare`. When you say so, I push the
 ```markdown
 # Preparation
 
-Jardin 1.2.0, 2026-12-30. State: ready.
+Jardin 1.3.0, 2026-12-30. State: ready.
 
 | # | State | Command or basis |
 |---|---|---|
@@ -118,7 +118,7 @@ Jardin 1.2.0, 2026-12-30. State: ready.
 | 13 | passes | `git check-ignore .evidence/x`, `git ls-files .evidence` |
 | 14 | passes | `wc -l AGENTS.md`, `ls` of its paths, its commands |
 | 15 | passes | `wc -l .agents/skills/run-tablon/SKILL.md`, then each of its commands |
-| 16 | passes | `grep -c '^Source:' docs/standards/*.md` |
+| 16 | passes | `cd docs/standards && ls sql-tables.md http-api.md layering.md comments.md titles.md` |
 | 17 | passes | `wc -l api/AGENTS.md core/AGENTS.md web/AGENTS.md`, `ls` of their paths |
 | 18 | passes | `grep DESIGN.md AGENTS.md`, `ls` of its paths |
 | 19 | passes | Confirmed by the maintainer |

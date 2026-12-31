@@ -68,7 +68,7 @@ These rules go into the file.
 
 ## The file
 
-Write `docs/standards/titles.md` with the 9 lines and their numbers, the source of each line, and these two lines, adapted as `../jardin-conventions/SKILL.md` says:
+Write `docs/standards/titles.md` with the 9 lines and their numbers, and these two lines, adapted as `../jardin-conventions/SKILL.md` says:
 
 ```markdown
 Test: cover the diff and read only the title. The title fails if the reader cannot say what is now different, or if it would fit another change of this repository.
